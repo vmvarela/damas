@@ -24,11 +24,14 @@ if (process.argv[3] === "--bench") {
   if (!Number.isInteger(rounds) || rounds < 1 || rounds > 10000) {
     throw new Error("invalid benchmark rounds");
   }
+  const started = performance.now();
   const total = wasm.db_bench(rounds);
+  const engineMs = performance.now() - started;
   if (typeof total !== "bigint" || total <= 0n) {
     throw new Error("zig wasm bench failed");
   }
   console.log(`BENCH:${total}`);
+  console.log(`INNER_MS:${engineMs.toFixed(6)}`);
 } else {
   for (let i = 0; i < names.length; i++) {
     const packed = wasm.db_case(i);

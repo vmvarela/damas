@@ -4,6 +4,8 @@ package main
 import (
 	"fmt"
 	"os"
+	"runtime"
+	"time"
 	"strconv"
 
 	"github.com/vmvarela/damas/poc/go/core"
@@ -112,7 +114,11 @@ func main() {
 			err = fmt.Errorf("rounds must be between 1 and 10000")
 		}
 		if err == nil {
+			started := time.Now()
 			err = bench(rounds)
+			if runtime.GOOS == "js" && err == nil {
+				fmt.Printf("INNER_MS:%.6f\n", float64(time.Since(started).Nanoseconds())/1e6)
+			}
 		}
 	} else {
 		err = runCorpus()

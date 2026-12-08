@@ -19,6 +19,7 @@ from pathlib import Path
 
 FIXTURE = re.compile(r"^([^:\n]+):([0-9]+):([0-9]+):([0-9]+):(-?[0-9]+):([0-9]+)$", re.M)
 BENCH = re.compile(r"^BENCH:([0-9]+)$", re.M)
+INNER = re.compile(r"^INNER_MS:([0-9.]+)$", re.M)
 
 
 def run(argv: list[str], timeout: int = 180) -> tuple[str, float]:
@@ -55,14 +56,22 @@ def benchmark(command: list[str], rounds: int, trials: int) -> dict:
         nodes = int(matches[0])
         if nodes <= 0:
             raise RuntimeError("benchmark must explore positive number of nodes")
+        inner = INNER.findall(output)
+        inner_seconds = float(inner[0]) / 1000 if len(inner) == 1 else None
         data.append({"seconds": seconds, "nodes": nodes,
-                     "nodes_per_second": nodes / seconds})
+                     "nodes_per_second": nodes / seconds,
+                     "engine_seconds": inner_seconds,
+                     "engine_nodes_per_second": nodes / inner_seconds
+                         if inner_seconds is not None and inner_seconds > 0 else None})
+    engine_rates = [x["engine_nodes_per_second"] for x in data
+                    if x["engine_nodes_per_second"] is not None]
     return {
         "rounds": rounds,
         "trials": trials,
         "nodes": data[0]["nodes"],
         "median_seconds": statistics.median(x["seconds"] for x in data),
         "median_nodes_per_second": statistics.median(x["nodes_per_second"] for x in data),
+        "median_engine_nodes_per_second": statistics.median(engine_rates) if engine_rates else None,
         "measurements": data,
     }
 
@@ -152,8 +161,10 @@ def main():
             res = benchmark(command, a.browser_rounds,
                             min(a.trials, 3))
             results["benchmarks"][language] = res
-            print(f"  {language:8s}: {res['median_nodes_per_second']:,.0f} nodes/s; "
-                  f"{res['nodes']:,} nodes in {res['median_seconds']:.4f}s")
+            inner = res["median_engine_nodes_per_second"]
+            hot = f"engine-only {inner:,.0f} nodes/s" if inner else "engine-only unavailable"
+            print(f"  {language:8s}: wall {res['median_nodes_per_second']:,.0f} nodes/s; "
+                  f"{hot}; {res['nodes']:,} nodes in {res['median_seconds']:.4f}s")
 
     # Engine-only artifact comparison, plus a separate fully featured
     # production Zig WASM size (protocol/server game state not present in the

@@ -1,0 +1,77 @@
+name: Nim POC
+
+on:
+  pull_request:
+    paths:
+      - "poc/nim/**"
+      - "src/core/nim_compare.zig"
+      - ".github/workflows/nim-poc.yml"
+  push:
+    branches:
+      - "poc/nim-core-port"
+    paths:
+      - "poc/nim/**"
+      - "src/core/nim_compare.zig"
+      - ".github/workflows/nim-poc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Nim 2.4.2 / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: "2.4.2"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compile and run rule fixtures
+        run: nim c -r --hints:off poc/nim/tests/test_rules.nim
+      - name: Compile and run Zobrist, evaluator and minimax fixtures
+        run: nim c -d:release -r --hints:off poc/nim/tests/test_search.nim
+
+  javascript:
+    name: Nim JS backend / Node
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: "2.4.2"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Compile and run portable rules on JS backend
+        run: |
+          nim js -d:release --out:js_smoke.js poc/nim/src/js_smoke.nim
+          node js_smoke.js
+      - name: Compile and run fixed-depth minimax on JS backend
+        run: |
+          nim js -d:release --out:js_search_smoke.js poc/nim/src/js_search_smoke.nim
+          node js_search_smoke.js
+
+  differential:
+    name: Zig vs Nim fixed-depth parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: "0.17.0"
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: "2.4.2"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build reference Zig search
+        run: zig build-exe -O ReleaseFast -femit-bin=./zig_compare src/core/nim_compare.zig
+      - name: Build Nim search
+        run: nim c -d:release --hints:off --out:./nim_compare poc/nim/src/compare.nim
+      - name: Compare exact move and score; report descriptive speed
+        run: python3 poc/nim/compare.py ./zig_compare ./nim_compare

@@ -1,6 +1,16 @@
 ## Golden-position corpus shared with the Zig comparison executable.
 ## Each line: name:origin:landing:captures:score:nodes
 import std/[os, strutils]
+
+# std/os.paramCount is not implemented by Nim's JavaScript backend.
+# Use the host Node process argv for this POC CLI only.
+when defined(js):
+  proc argCount(): int {.importjs: "(process.argv.length - 2)".}
+  proc argText(index: int): string {.importjs: "process.argv[# + 1]".}
+else:
+  proc argCount(): int = paramCount()
+  proc argText(index: int): string = paramStr(index)
+
 import board, rules, minimax
 
 proc emitCase(name: string, b: Board32, turn: Color,
@@ -25,8 +35,8 @@ proc runBench(rounds: int) =
   echo "BENCH:", total
 
 when isMainModule:
-  if paramCount() > 0 and paramStr(1) == "--bench":
-    let rounds = if paramCount() >= 2: parseInt(paramStr(2)) else: 30
+  if argCount() > 0 and argText(1) == "--bench":
+    let rounds = if argCount() >= 2: parseInt(argText(2)) else: 30
     doAssert rounds >= 1 and rounds <= 10000
     runBench(rounds)
   else:

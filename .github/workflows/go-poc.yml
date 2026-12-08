@@ -1,0 +1,94 @@
+name: Go POC — Zig/Nim/Go comparison
+
+on:
+  pull_request:
+    paths:
+      - "poc/go/**"
+      - "poc/nim/src/compare.nim"
+      - "src/core/nim_compare.zig"
+      - ".github/workflows/go-poc.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Go native / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: poc/go/go.mod
+      - name: Run reference-derived tests and generated legal-game checks
+        working-directory: poc/go
+        run: go test ./... -count=1
+      - name: Static analysis
+        working-directory: poc/go
+        run: go vet ./...
+      - name: Compile minimal CLI for this OS
+        working-directory: poc/go
+        run: go build -trimpath ./cmd/compare
+
+  differential:
+    name: Three-language golden parity + measured throughput
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27.5"
+          cache-dependency-path: poc/go/go.mod
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: "0.17.0"
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: "2.4.2"
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - name: Compile optimized native Zig reference
+        run: zig build-exe -O ReleaseFast -femit-bin=./zig_compare src/core/nim_compare.zig
+      - name: Compile optimized native Nim POC
+        run: nim c -d:release --hints:off --out:./nim_compare poc/nim/src/compare.nim
+      - name: Compile optimized native Go POC
+        working-directory: poc/go
+        run: go build -trimpath -o ../../go_compare ./cmd/compare
+      - name: Compile Nim JS and Go WebAssembly
+        run: |
+          nim js -d:release --out:nim_compare.js poc/nim/src/compare.nim
+          cd poc/go
+          GOOS=js GOARCH=wasm go build -trimpath -o ../../go_compare.wasm ./cmd/compare
+      - name: Source line counts (production game engine only)
+        run: python3 poc/go/linecount.py
+      - name: Compare seven golden positions and warmed benchmark
+        run: |
+          python3 poc/go/compare_all.py \
+            --zig ./zig_compare --nim ./nim_compare --go ./go_compare \
+            --nim-js ./nim_compare.js --go-wasm ./go_compare.wasm \
+            --wasm-runner "$(go env GOROOT)/lib/wasm/wasm_exec_node.js" \
+            --rounds 30 --trials 5 --browser-rounds 6 \
+            --output poc/go/benchmark-results.json
+      - name: Compare generated web artifact sizes
+        run: |
+          python3 - <<'PY'
+          import gzip, pathlib
+          for name in ['nim_compare.js', 'go_compare.wasm']:
+              data = pathlib.Path(name).read_bytes()
+              print(f'{name}: raw={len(data):,} bytes / gzip={len(gzip.compress(data, compresslevel=9)):,} bytes')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: go-poc-three-language-benchmark
+          path: poc/go/benchmark-results.json
+          if-no-files-found: ignore

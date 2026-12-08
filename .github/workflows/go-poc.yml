@@ -63,6 +63,10 @@ jobs:
       - name: Compile optimized native Go POC
         working-directory: poc/go
         run: go build -trimpath -o ../../go_compare ./cmd/compare
+      - name: Compile Zig benchmark WebAssembly (same engine modules)
+        run: zig build-exe -O ReleaseFast -target wasm32-freestanding -fno-entry -rdynamic -femit-bin=./zig_compare.wasm src/core/wasm_bench.zig
+      - name: Compile production Zig WebAssembly and PWA assets
+        run: zig build web -Doptimize=ReleaseSmall
       - name: Compile Nim JS and Go WebAssembly
         run: |
           nim js -d:release --out:nim_compare.js poc/nim/src/compare.nim
@@ -75,6 +79,8 @@ jobs:
         run: |
           python3 poc/go/compare_all.py \
             --zig ./zig_compare --nim ./nim_compare --go ./go_compare \
+            --zig-wasm ./zig_compare.wasm --zig-wasm-runner ./poc/go/zig_wasm_runner.mjs \
+            --zig-production-wasm ./zig-out/web/damas.wasm \
             --nim-js ./nim_compare.js --nim-js-bench ./nim_bench.js --go-wasm ./go_compare.wasm \
             --wasm-runner "$(go env GOROOT)/lib/wasm/wasm_exec_node.js" \
             --rounds 30 --trials 5 --browser-rounds 6 \
@@ -83,7 +89,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import gzip, pathlib
-          for name in ['nim_compare.js', 'go_compare.wasm']:
+          for name in ['zig_compare.wasm', 'zig-out/web/damas.wasm', 'nim_compare.js', 'go_compare.wasm']:
               data = pathlib.Path(name).read_bytes()
               print(f'{name}: raw={len(data):,} bytes / gzip={len(gzip.compress(data, compresslevel=9)):,} bytes')
           PY
@@ -93,3 +99,25 @@ jobs:
           name: go-poc-three-language-benchmark
           path: poc/go/benchmark-results.json
           if-no-files-found: ignore
+
+  chrome:
+    name: Production Zig WASM / real Chromium Worker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: "0.17.0"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Build the unchanged production Zig PWA
+        run: zig build web -Doptimize=ReleaseSmall
+      - name: Install browser automation library (use preinstalled Chrome)
+        run: npm install --no-save --ignore-scripts --prefix poc/go playwright-core@1.58.2
+      - name: Validate the real production Web Worker + WebAssembly protocol in Chrome
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory . > /tmp/damas-web.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node poc/go/browser_check.mjs

@@ -85,3 +85,46 @@ sizes so this cost is visible.
 4. Expand generated-position differential tests and harder Spanish king
    edge cases before deciding that any implementation is equivalent.
 5. Test a real browser Worker/PWA integration, not only a Node smoke.
+
+
+## Zig WebAssembly baseline (follow-up)
+
+The POC adds **two independent Zig WASM checks**:
+
+1. `src/core/wasm_bench.zig` compiles the **unchanged Zig board/rules/
+   minimax engine modules** to `wasm32-freestanding` with `ReleaseFast`.
+   It exports benchmark-only helpers (seven fixed-depth golden cases and
+   the same 3-position depth-5 repeated workload used by Go/Nim). The
+   JavaScript runner `zig_wasm_runner.mjs` calls these directly.
+   This means **Zig WASM, Go WASM, Nim JS** run the same algorithmic
+   workload inside Node/V8; their node counts and results are also verified
+   against native Zig. Results are saved in `benchmark-results.json`.
+2. `zig build web -Doptimize=ReleaseSmall` produces the unchanged,
+   **production `zig-out/web/damas.wasm`**, including game state, JSON
+   protocol and engine. An isolated CI job starts Chrome and exercises the
+   actual `apps/web/engine-worker.js`: initialize WASM, new game, legal
+   move and real `compute_minimax` under a 20 ms budget. This is a
+   **browser integration smoke**, not a controlled fixed-depth benchmark
+   of the production ABI (which uses time-limited iterative deepening).
+
+CI also reports raw/gzip bytes for **both** Zig WASM modules, Nim JS and
+Go WASM. The production Zig WASM is a full-featured browser artifact,
+while the engine-only benchmark binaries omit frontend/protocol glue, so
+absolute file sizes are **not perfectly like-for-like**.
+
+Go `wasm_exec.js`, the PWA HTML/CSS and packaging are excluded from
+the engine-only size counts; production deployment comparisons need to
+add their integration/runtime cost.
+
+### Caveats
+
+- The WASM benchmarks use Node/V8, while the production worker integration
+  uses actual headless Chrome. Browser benchmark throughput can differ from
+  Node; the real browser smoke validates feature integration, not speed.
+- The Zig WASM benchmark uses `ReleaseFast` for throughput and the real
+  Zig PWA uses `ReleaseSmall` for download size. Optimization mode is an
+  explicit experimental variable.
+- Fixed-depth engine benchmarks do not exercise JSON serialization, GUI
+  rendering, time-limited iterative-deepening or WebSocket operations.
+- All these changes are confined to the experiment; the original production
+  modules and web assets remain unchanged.

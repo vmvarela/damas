@@ -8,6 +8,7 @@ The program treats mismatched moves/scores as failures; timing is diagnostic.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import platform
 import re
@@ -69,6 +70,9 @@ def benchmark(command: list[str], rounds: int, trials: int) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--zig", required=True, type=Path)
+    parser.add_argument("--zig-wasm", type=Path)
+    parser.add_argument("--zig-wasm-runner", type=Path)
+    parser.add_argument("--zig-production-wasm", type=Path)
     parser.add_argument("--nim", required=True, type=Path)
     parser.add_argument("--go", required=True, type=Path)
     parser.add_argument("--nim-js", type=Path)
@@ -88,6 +92,11 @@ def main():
         "nim": [str(a.nim.resolve())],
         "go": [str(a.go.resolve())],
     }
+    if a.zig_wasm:
+        if not a.zig_wasm_runner:
+            parser.error("--zig-wasm requires --zig-wasm-runner")
+        cmds["zig_wasm"] = ["node", str(a.zig_wasm_runner.resolve()),
+                            str(a.zig_wasm.resolve())]
     if a.nim_js:
         cmds["nim_js"] = ["node", str(a.nim_js.resolve())]
     if a.go_wasm:
@@ -129,9 +138,9 @@ def main():
         rate = results["benchmarks"][language]["median_nodes_per_second"]
         print(f"  {language}/zig speed ratio: {rate/zig_rate:.2f}x")
 
-    if "nim_js" in cmds and "go_wasm" in cmds:
+    if "zig_wasm" in cmds and "nim_js" in cmds and "go_wasm" in cmds:
         print("\nBrowser-oriented runtimes under Node (NOT native comparisons)")
-        for language in ("nim_js", "go_wasm"):
+        for language in ("zig_wasm", "nim_js", "go_wasm"):
             # The Nim JS backend has no std/os command-line argument support.
             # Use a separate benchmark entrypoint with a fixed repeat count.
             if language == "nim_js":
@@ -145,6 +154,25 @@ def main():
             results["benchmarks"][language] = res
             print(f"  {language:8s}: {res['median_nodes_per_second']:,.0f} nodes/s; "
                   f"{res['nodes']:,} nodes in {res['median_seconds']:.4f}s")
+
+    # Engine-only artifact comparison, plus a separate fully featured
+    # production Zig WASM size (protocol/server game state not present in the
+    # benchmark-only artifacts). Go's wasm_exec.js is also separately counted.
+    candidates = {
+        "zig_engine_wasm": a.zig_wasm,
+        "zig_production_wasm": a.zig_production_wasm,
+        "nim_engine_js": a.nim_js,
+        "go_engine_wasm": a.go_wasm,
+    }
+    results["artifact_sizes_bytes"] = {}
+    for name, path in candidates.items():
+        if not path:
+            continue
+        content = path.read_bytes()
+        size = {"raw": len(content),
+                "gzip": len(gzip.compress(content, compresslevel=9))}
+        results["artifact_sizes_bytes"][name] = size
+        print(f"  {name:21}: raw={size['raw']:,}B gzip={size['gzip']:,}B")
 
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)

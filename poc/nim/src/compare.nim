@@ -20,7 +20,7 @@ proc emitCase(name: string, b: Board32, turn: Color,
   echo name, ":", res.move.fromSq, ":", res.move.toSq, ":",
        res.move.numCaptured, ":", res.score, ":", res.nodes
 
-proc runBench(rounds: int) =
+proc runBench*(rounds: int) =
   let initial = initialBoard()
   var flying: Board32
   flying[rowColToSquare(4, 4)] = whiteKing

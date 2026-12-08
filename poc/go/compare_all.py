@@ -72,6 +72,7 @@ def main():
     parser.add_argument("--nim", required=True, type=Path)
     parser.add_argument("--go", required=True, type=Path)
     parser.add_argument("--nim-js", type=Path)
+    parser.add_argument("--nim-js-bench", type=Path)
     parser.add_argument("--go-wasm", type=Path)
     parser.add_argument("--wasm-runner", type=Path)
     parser.add_argument("--rounds", type=int, default=30)
@@ -131,7 +132,15 @@ def main():
     if "nim_js" in cmds and "go_wasm" in cmds:
         print("\nBrowser-oriented runtimes under Node (NOT native comparisons)")
         for language in ("nim_js", "go_wasm"):
-            res = benchmark(cmds[language], a.browser_rounds,
+            # The Nim JS backend has no std/os command-line argument support.
+            # Use a separate benchmark entrypoint with a fixed repeat count.
+            if language == "nim_js":
+                if not a.nim_js_bench:
+                    parser.error("--nim-js requires --nim-js-bench for browser benchmarks")
+                command = ["node", str(a.nim_js_bench.resolve())]
+            else:
+                command = cmds[language]
+            res = benchmark(command, a.browser_rounds,
                             min(a.trials, 3))
             results["benchmarks"][language] = res
             print(f"  {language:8s}: {res['median_nodes_per_second']:,.0f} nodes/s; "

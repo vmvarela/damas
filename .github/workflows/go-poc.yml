@@ -66,6 +66,7 @@ jobs:
       - name: Compile Nim JS and Go WebAssembly
         run: |
           nim js -d:release --out:nim_compare.js poc/nim/src/compare.nim
+          nim js -d:release --out:nim_bench.js poc/go/bench_js.nim
           cd poc/go
           GOOS=js GOARCH=wasm go build -trimpath -o ../../go_compare.wasm ./cmd/compare
       - name: Source line counts (production game engine only)
@@ -74,7 +75,7 @@ jobs:
         run: |
           python3 poc/go/compare_all.py \
             --zig ./zig_compare --nim ./nim_compare --go ./go_compare \
-            --nim-js ./nim_compare.js --go-wasm ./go_compare.wasm \
+            --nim-js ./nim_compare.js --nim-js-bench ./nim_bench.js --go-wasm ./go_compare.wasm \
             --wasm-runner "$(go env GOROOT)/lib/wasm/wasm_exec_node.js" \
             --rounds 30 --trials 5 --browser-rounds 6 \
             --output poc/go/benchmark-results.json

@@ -11,10 +11,10 @@ type ZobristKeys = object
   turn: uint64
 
 func splitmixNext(seed: var uint64): uint64 =
-  seed = seed +% 0x9E3779B97F4A7C15'u64
+  seed = seed + 0x9E3779B97F4A7C15'u64
   var x = seed
-  x = (x xor (x shr 30)) *% 0xBF58476D1CE4E5B9'u64
-  x = (x xor (x shr 27)) *% 0x94D049BB133111EB'u64
+  x = (x xor (x shr 30)) * 0xBF58476D1CE4E5B9'u64
+  x = (x xor (x shr 27)) * 0x94D049BB133111EB'u64
   x xor (x shr 31)
 
 func initKeys(): ZobristKeys =

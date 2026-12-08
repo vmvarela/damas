@@ -14,7 +14,7 @@ const
 
 type Rays = array[32, array[4, array[7, int]]]
 
-func makeRays(): Rays =
+proc makeRays(): Rays =
   for sq in 0..<32:
     let rc = squareToRowCol(sq)
     for d in 0..<4:
@@ -30,20 +30,20 @@ func makeRays(): Rays =
 
 let Ray = makeRays()
 
-func kingValue(variant: Variant): int =
+proc kingValue(variant: Variant): int =
   if variant == english: EnglishKingValue else: SpanishKingValue
 
-func centerBonus(col: int): int =
+proc centerBonus(col: int): int =
   if col in 3..4: 5 else: 0
 
-func pawnDest(board: Board32, sq: int, color: Color): int =
+proc pawnDest(board: Board32, sq: int, color: Color): int =
   let first = if color == white: 2 else: 0
   for d in first..(first + 1):
     let target = Ray[sq][d][0]
     if target >= 0 and board[target] == empty:
       inc result
 
-func kingDest(board: Board32, sq: int, variant: Variant): int =
+proc kingDest(board: Board32, sq: int, variant: Variant): int =
   for d in 0..<4:
     if variant == english:
       let target = Ray[sq][d][0]
@@ -55,7 +55,7 @@ func kingDest(board: Board32, sq: int, variant: Variant): int =
           break
         inc result
 
-func mobility(board: Board32, variant: Variant): int =
+proc mobility(board: Board32, variant: Variant): int =
   for sq, piece in board:
     case piece
     of whitePawn: result += pawnDest(board, sq, white)
@@ -64,12 +64,12 @@ func mobility(board: Board32, variant: Variant): int =
     of blackKing: result -= 3 * kingDest(board, sq, variant)
     of empty: discard
 
-func promotionBonus(board: Board32, sq: int, color: Color): int =
+proc promotionBonus(board: Board32, sq: int, color: Color): int =
   let row = squareToRowCol(sq).row
   let promoRow = if color == white: 6 else: 1
   if row == promoRow and pawnDest(board, sq, color) > 0: 40 else: 0
 
-func structurePenalty(board: Board32, sq: int, color: Color): int =
+proc structurePenalty(board: Board32, sq: int, color: Color): int =
   let col = squareToRowCol(sq).col
   if col != 0 and col != 7:
     return 0
@@ -91,7 +91,7 @@ func structurePenalty(board: Board32, sq: int, color: Color): int =
     penalty += 50
   -penalty
 
-func evaluate*(board: Board32, turn: Color, variant: Variant): int =
+proc evaluate*(board: Board32, turn: Color, variant: Variant): int =
   ## White-positive evaluation flipped exactly once for the current turn.
   var score = 0
   for sq, piece in board:

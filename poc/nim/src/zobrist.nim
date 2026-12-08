@@ -26,7 +26,7 @@ func initKeys(): ZobristKeys =
 
 let Keys = initKeys()
 
-func positionHash*(board: Board32, turn: Color): uint64 =
+proc positionHash*(board: Board32, turn: Color): uint64 =
   var h = 0'u64
   for sq, piece in board:
     if piece != empty:
@@ -35,7 +35,7 @@ func positionHash*(board: Board32, turn: Color): uint64 =
     h = h xor Keys.turn
   if h == 0'u64: 1'u64 else: h
 
-func updateHash*(before: Board32, m: Move, parentHash: uint64): uint64 =
+proc updateHash*(before: Board32, m: Move, parentHash: uint64): uint64 =
   var h = parentHash xor Keys.turn
   let piece = before[m.fromSq]
   h = h xor Keys.pieces[m.fromSq][ord(piece)]

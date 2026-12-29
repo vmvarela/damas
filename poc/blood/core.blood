@@ -1,0 +1,278 @@
+namespace damas
+
+pub const EMPTY: u8 = 0
+pub const WHITE_PAWN: u8 = 1
+pub const WHITE_KING: u8 = 2
+pub const BLACK_PAWN: u8 = 3
+pub const BLACK_KING: u8 = 4
+pub const NO_SQUARE: u64 = 32
+
+@derive(Copy, Eq)
+pub enum Color { White, Black }
+
+@derive(Copy, Eq)
+pub enum Variant { English, Spanish }
+
+@derive(Copy, Eq)
+pub struct Board { cells: [u8; 32] = [0; 32] }
+
+@derive(Copy)
+pub struct Move {
+    origin: u64 = 0
+    target: u64 = 0
+    captured: [u8; 12] = [0; 12]
+    count: u64 = 0
+}
+
+pub struct MoveList {
+    items: [Move; 256] = [Move {}; 256]
+    len: u64 = 0
+}
+
+pub struct Geometry {
+    rays: [[[u8; 7]; 4]; 32]
+}
+
+pub fn square(row: i64, col: i64) -> u64 { (row * 4 + col / 2).to_u64() }
+
+pub fn coords(sq: u64) -> (i64, i64) {
+    let row = sq.to_i64() / 4
+    (row, (sq.to_i64() % 4) * 2 + row % 2)
+}
+
+pub fn initial() -> Board {
+    let b = Board {}
+    for i in 0..12 { b.cells[i] = WHITE_PAWN }
+    for i in 20..32 { b.cells[i] = BLACK_PAWN }
+    b
+}
+
+pub fn opposite(turn: Color) -> Color {
+    if turn == .White { .Black } else { .White }
+}
+
+pub fn king(piece: u8) -> bool { piece == WHITE_KING || piece == BLACK_KING }
+
+pub fn belongs(piece: u8, turn: Color) -> bool {
+    if turn == .White { piece == WHITE_PAWN || piece == WHITE_KING }
+    else { piece == BLACK_PAWN || piece == BLACK_KING }
+}
+
+pub fn board_ascii(board: Board) -> [u8; 64] {
+    let chars: [u8; 5] = b".wWbB"
+    let output: [u8; 64] = [32; 64]
+    for sq in 0..32 {
+        let rc = coords(sq)
+        output[(rc.0 * 8 + rc.1).to_u64()] = chars[board.cells[sq].to_u64()]
+    }
+    output
+}
+
+pub fn Geometry.new() -> Geometry {
+    let g = Geometry { rays: [[[32; 7]; 4]; 32] }
+    for sq in 0..32 {
+        let rc = coords(sq)
+        for d in 0..4 {
+            let dr: i64 = if d < 2 { -1 } else { 1 }
+            let dc: i64 = if d % 2 == 0 { -1 } else { 1 }
+            for n in 1..=7 {
+                let row = rc.0 + dr * n.to_i64()
+                let col = rc.1 + dc * n.to_i64()
+                if row < 0 || row >= 8 || col < 0 || col >= 8 { break }
+                g.rays[sq][d][n - 1] = square(row, col).to_u8()
+            }
+        }
+    }
+    g
+}
+
+priv fn first_direction(piece: u8) -> u64 { if piece == WHITE_PAWN { 2 } else { 0 } }
+priv fn end_direction(piece: u8) -> u64 { if piece == BLACK_PAWN { 2 } else { 4 } }
+
+pub fn same_move(a: Move, b: Move) -> bool {
+    if a.origin != b.origin || a.target != b.target || a.count != b.count { return false }
+    for i in 0..a.count {
+        if a.captured[i] != b.captured[i] { return false }
+    }
+    true
+}
+
+pub fn MoveList.add(mut moves: MoveList, m: Move) {
+    if moves.len < 256 {
+        moves.items[moves.len] = m
+        moves.len += 1
+    }
+}
+
+priv fn promoted_piece(piece: u8, target: u64) -> u8 {
+    if piece == WHITE_PAWN && target / 4 == 7 { WHITE_KING }
+    else if piece == BLACK_PAWN && target / 4 == 0 { BLACK_KING }
+    else { piece }
+}
+
+pub fn apply(board: Board, m: Move) -> Board {
+    let next = board
+    next.cells[m.origin] = EMPTY
+    next.cells[m.target] = promoted_piece(board.cells[m.origin], m.target)
+    for i in 0..m.count { next.cells[m.captured[i].to_u64()] = EMPTY }
+    next
+}
+
+priv fn captures(g: Geometry, b: Board, turn: Color, variant: Variant, m: Move, visited: u64, mut out: MoveList) {
+    let piece = b.cells[m.origin]
+    if m.count > 0 && promoted_piece(piece, m.target) != piece {
+        out.add(m)
+        return
+    }
+    let made = false
+    let flying = variant == .Spanish && king(piece)
+    for d in first_direction(piece)..end_direction(piece) {
+        let ray = g.rays[m.target][d]
+        let n: u64 = 0
+        if flying {
+            while n < 7 {
+                let sq = ray[n].to_u64()
+                if sq == NO_SQUARE { break }
+                if sq != m.origin && b.cells[sq] != EMPTY { break }
+                n += 1
+            }
+        }
+        if n >= 6 { continue }
+        let enemy = ray[n].to_u64()
+        if enemy == NO_SQUARE || !belongs(b.cells[enemy], opposite(turn)) { continue }
+        for i in n + 1..7 {
+            let target = ray[i].to_u64()
+            if target == NO_SQUARE || b.cells[target] != EMPTY { break }
+            let bit: u64 = 1 << target
+            if (visited & bit) == 0 {
+                let next = b
+                next.cells[enemy] = EMPTY
+                let chain = Move { target, count: m.count + 1, ..m }
+                chain.captured[m.count] = enemy.to_u8()
+                captures(g, next, turn, variant, chain, visited | bit, mut out)
+                made = true
+            }
+            if !flying { break }
+        }
+    }
+    if !made && m.count > 0 { out.add(m) }
+}
+
+priv fn captured_kings(board: Board, m: Move) -> u64 {
+    let count: u64 = 0
+    for i in 0..m.count {
+        if king(board.cells[m.captured[i].to_u64()]) { count += 1 }
+    }
+    count
+}
+
+priv fn filter_captures(board: Board, mut moves: MoveList) {
+    let best_count: u64 = 0
+    let best_kings: u64 = 0
+    for i in 0..moves.len {
+        let m = moves.items[i]
+        let kings = captured_kings(board, m)
+        if m.count > best_count || (m.count == best_count && kings > best_kings) {
+            best_count = m.count
+            best_kings = kings
+        }
+    }
+    let unique: u64 = 0
+    for i in 0..moves.len {
+        let m = moves.items[i]
+        if m.count != best_count || captured_kings(board, m) != best_kings { continue }
+        let duplicate = false
+        for j in 0..unique {
+            if same_move(moves.items[j], m) { duplicate = true }
+        }
+        if !duplicate {
+            moves.items[unique] = m
+            unique += 1
+        }
+    }
+    moves.len = unique
+}
+
+pub fn legal_moves(g: Geometry, board: Board, turn: Color, variant: Variant) -> MoveList {
+    let moves = MoveList {}
+    for sq in 0..32 {
+        if belongs(board.cells[sq], turn) {
+            captures(g, board, turn, variant, Move { origin: sq, target: sq }, 1 << sq, mut moves)
+        }
+    }
+    if variant == .Spanish { filter_captures(board, mut moves) }
+    if moves.len > 0 { return moves }
+    for sq in 0..32 {
+        let piece = board.cells[sq]
+        if !belongs(piece, turn) { continue }
+        let flying = variant == .Spanish && king(piece)
+        for d in first_direction(piece)..end_direction(piece) {
+            for raw in g.rays[sq][d] {
+                let target = raw.to_u64()
+                if target == NO_SQUARE || board.cells[target] != EMPTY { break }
+                moves.add(Move { origin: sq, target })
+                if !flying { break }
+            }
+        }
+    }
+    moves
+}
+
+pub fn is_legal(g: Geometry, board: Board, turn: Color, variant: Variant, m: Move) -> bool {
+    let legal = legal_moves(g, board, turn, variant)
+    for i in 0..legal.len {
+        if same_move(legal.items[i], m) { return true }
+    }
+    false
+}
+
+priv fn destinations(g: Geometry, board: Board, sq: u64, variant: Variant) -> i64 {
+    let piece = board.cells[sq]
+    let flying = variant == .Spanish && king(piece)
+    let count: i64 = 0
+    for d in first_direction(piece)..end_direction(piece) {
+        for raw in g.rays[sq][d] {
+            let target = raw.to_u64()
+            if target == NO_SQUARE || board.cells[target] != EMPTY { break }
+            count += 1
+            if !flying { break }
+        }
+    }
+    count
+}
+
+pub fn evaluate(g: Geometry, board: Board, turn: Color, variant: Variant) -> i64 {
+    let score: i64 = 0
+    for sq in 0..32 {
+        let piece = board.cells[sq]
+        if piece == EMPTY { continue }
+        let white = belongs(piece, .White)
+        let rc = coords(sq)
+        let mobility = destinations(g, board, sq, variant)
+        let value: i64 = 0
+        if king(piece) {
+            value = if variant == .English { 300 } else { 500 }
+            if rc.1 >= 3 && rc.1 <= 4 { value += 5 }
+            value += 3 * mobility
+        } else {
+            let advancement = if white { rc.0 } else { 7 - rc.0 }
+            value = 100 + 10 * advancement + mobility
+            if advancement == 6 && mobility > 0 { value += 40 }
+            if rc.1 == 0 || rc.1 == 7 {
+                value -= 10
+                let capture = false
+                for d in first_direction(piece)..end_direction(piece) {
+                    let mid = g.rays[sq][d][0].to_u64()
+                    let target = g.rays[sq][d][1].to_u64()
+                    let other = if white { Color.Black } else { Color.White }
+                    if mid < 32 && target < 32 && belongs(board.cells[mid], other) && board.cells[target] == EMPTY {
+                        capture = true
+                    }
+                }
+                if mobility == 0 && !capture { value -= 50 }
+            }
+        }
+        score += if white { value } else { -value }
+    }
+    if turn == .White { score } else { -score }
+}

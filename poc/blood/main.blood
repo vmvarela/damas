@@ -1,0 +1,79 @@
+namespace damas
+
+pub struct Position {
+    name: str
+    board: Board
+    variant: Variant
+    depth: u64 = 3
+    clock: u64 = 0
+}
+
+pub fn forced_board() -> Board {
+    let b = Board {}
+    b.cells[square(2, 2)] = WHITE_PAWN
+    b.cells[square(3, 3)] = BLACK_PAWN
+    b.cells[square(5, 5)] = BLACK_PAWN
+    b
+}
+
+pub fn flying_board() -> Board {
+    let b = Board {}
+    b.cells[square(4, 4)] = WHITE_KING
+    b.cells[square(6, 6)] = BLACK_PAWN
+    b.cells[square(0, 0)] = BLACK_KING
+    b
+}
+
+pub fn corpus() -> Vec<Position> {
+    let promotion = Board {}
+    promotion.cells[square(6, 6)] = WHITE_PAWN
+    let stalemate = Board {}
+    stalemate.cells[square(2, 0)] = WHITE_PAWN
+    stalemate.cells[square(0, 0)] = BLACK_KING
+    stalemate.cells[square(1, 1)] = BLACK_PAWN
+    stalemate.cells[square(0, 2)] = BLACK_PAWN
+    stalemate.cells[square(3, 1)] = BLACK_PAWN
+    let clock = Board {}
+    clock.cells[square(4, 4)] = WHITE_PAWN
+    clock.cells[square(5, 5)] = WHITE_PAWN
+    clock.cells[square(1, 1)] = BLACK_PAWN
+    [
+        Position { name: "opening-english", board: initial(), variant: .English },
+        Position { name: "opening-spanish", board: initial(), variant: .Spanish },
+        Position { name: "forced-capture", board: forced_board(), variant: .English },
+        Position { name: "flying-king", board: flying_board(), variant: .Spanish },
+        Position { name: "promotion", board: promotion, variant: .English, depth: 2 },
+        Position { name: "stalemate", board: stalemate, variant: .English },
+        Position { name: "draw-clock", board: clock, variant: .English, clock: 79 },
+    ]
+}
+
+pub fn benchmark(rounds: u64) -> u64 fails { NoMoves } {
+    let total: u64 = 0
+    let b = initial()
+    let flying = flying_board()
+    for _ in 0..rounds {
+        total += search(b, .White, 5, .English, SearchState {})?.nodes
+        total += search(b, .White, 5, .Spanish, SearchState {})?.nodes
+        total += search(flying, .White, 5, .Spanish, SearchState {})?.nodes
+    }
+    total
+}
+
+@derive(Copy)
+pub struct BadRounds {}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError, std.Malformed, std.Overflow, NoMoves, BadRounds } {
+    let args = std.os.args()
+    if args.len() > 0 && args[0] == "--bench" {
+        let rounds = if args.len() > 1 { std.num.parse_u64(args[1])? } else { 30 }
+        if rounds < 1 || rounds > 10000 { fail BadRounds {} }
+        let nodes = benchmark(rounds)?
+        std.sys.Stdio.write_out("BENCH:$nodes\n")?
+        return
+    }
+    for p in corpus() {
+        let r = search(p.board, .White, p.depth, p.variant, SearchState { clock: p.clock })?
+        std.sys.Stdio.write_out("${p.name}:${r.chosen.origin}:${r.chosen.target}:${r.chosen.count}:${r.score}:${r.nodes}\n")?
+    }
+}

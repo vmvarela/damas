@@ -1,0 +1,5 @@
+Package {
+    name: "damas"
+    version: "0.1.0"
+    entry: "damas.main"
+}

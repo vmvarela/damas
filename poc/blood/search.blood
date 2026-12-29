@@ -1,0 +1,218 @@
+namespace damas
+
+pub const MATE: i64 = 100000
+priv const INF: i64 = 2147483647
+priv const MAX_DEPTH: u64 = 24
+priv const TT_SIZE: u64 = 65536
+
+pub struct Keys {
+    pieces: [[u64; 5]; 32] = [[0; 5]; 32]
+    turn: u64 = 0
+}
+
+@overflow(wrap)
+priv fn splitmix(mut seed: u64) -> u64 {
+    seed += 0x9E3779B97F4A7C15
+    let x = seed
+    x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9
+    x = (x ^ (x >> 27)) * 0x94D049BB133111EB
+    x ^ (x >> 31)
+}
+
+pub fn Keys.new() -> Keys {
+    let seed: u64 = 0x9E3779B97F4A7C15
+    let keys = Keys {}
+    for sq in 0..32 {
+        for p in 0..5 { keys.pieces[sq][p] = splitmix(mut seed) }
+    }
+    keys.turn = splitmix(mut seed)
+    keys
+}
+
+pub fn hash(keys: Keys, board: Board, turn: Color) -> u64 {
+    let h: u64 = if turn == .White { 0 } else { keys.turn }
+    for sq in 0..32 {
+        let p = board.cells[sq]
+        if p != EMPTY { h = h ^ keys.pieces[sq][p.to_u64()] }
+    }
+    if h == 0 { 1 } else { h }
+}
+
+pub fn update_hash(keys: Keys, board: Board, m: Move, child: Board, parent: u64) -> u64 {
+    let h = parent ^ keys.turn
+    h = h ^ keys.pieces[m.origin][board.cells[m.origin].to_u64()]
+    h = h ^ keys.pieces[m.target][child.cells[m.target].to_u64()]
+    for i in 0..m.count {
+        let sq = m.captured[i].to_u64()
+        h = h ^ keys.pieces[sq][board.cells[sq].to_u64()]
+    }
+    if h == 0 { 1 } else { h }
+}
+
+@derive(Copy, Eq)
+priv enum Bound { Exact, Lower, Upper }
+
+priv struct Entry {
+    key: u64 = 0
+    depth: u64 = 0
+    score: i64 = 0
+    flag: Bound = .Exact
+    chosen: Move = Move {}
+}
+
+priv struct Context {
+    g: Geometry
+    keys: Keys
+    variant: Variant
+    table: Vec<Entry>
+    path: [u64; 26] = [0; 26]
+    history: Map<u64, u8>
+    nodes: u64 = 0
+}
+
+pub struct SearchState {
+    clock: u64 = 0
+    history: Map<u64, u8> = Map.new()
+}
+
+@derive(Copy)
+pub struct SearchResult {
+    chosen: Move
+    score: i64
+    depth: u64
+    nodes: u64
+}
+
+@derive(Copy)
+pub struct NoMoves {}
+
+priv fn priority(m: Move, board: Board, hint: Option<Move>) -> i64 {
+    if hint is .Some(h) {
+        if h.origin == m.origin && h.target == m.target && h.count == m.count { return 1000000 }
+    }
+    if m.count == 0 { return 0 }
+    let victim: i64 = if king(board.cells[m.captured[0].to_u64()]) { 300 } else { 100 }
+    let attacker: i64 = if king(board.cells[m.origin]) { 300 } else { 100 }
+    10 * victim - attacker
+}
+
+priv fn order(mut moves: MoveList, board: Board, hint: Option<Move>) {
+    for i in 1..moves.len {
+        let m = moves.items[i]
+        let p = priority(m, board, hint)
+        let j = i
+        while j > 0 && priority(moves.items[j - 1], board, hint) < p {
+            moves.items[j] = moves.items[j - 1]
+            j -= 1
+        }
+        moves.items[j] = m
+    }
+}
+
+priv fn tt_score(score: i64, ply: u64, storing: bool) -> i64 {
+    let offset = if storing { ply.to_i64() } else { -ply.to_i64() }
+    if score >= MATE - 1024 { score + offset }
+    else if score <= -MATE + 1024 { score - offset }
+    else { score }
+}
+
+priv fn repeat_count(ctx: Context, key: u64, ply: u64, base: u64) -> u64 {
+    let count = (ctx.history.get(key) ?? 0).to_u64()
+    for i in base..ply + 1 {
+        if ctx.path[i] == key { count += 1 }
+    }
+    count
+}
+
+@derive(Copy)
+priv struct Node {
+    depth: u64
+    ply: u64 = 0
+    clock: u64 = 0
+    base: u64 = 1
+    key: u64
+}
+
+priv fn child_score(board: Board, turn: Color, m: Move, node: Node, alpha: i64, beta: i64, mut ctx: Context) -> i64 {
+    let child = apply(board, m)
+    let key = update_hash(ctx.keys, board, m, child, node.key)
+    let irreversible = m.count > 0 || (king(child.cells[m.target]) && !king(board.cells[m.origin]))
+    let clock: u64 = if irreversible { 0 } else { std.num.min(node.clock + 1, 65535) }
+    if clock >= 80 || (!irreversible && repeat_count(ctx, key, node.ply, node.base) >= 2) { return 0 }
+    let ply = node.ply + 1
+    ctx.path[ply] = key
+    let base = if irreversible { ply } else { node.base }
+    let next = Node { depth: node.depth - 1, ply, clock, base, key }
+    -negamax(child, opposite(turn), next, -beta, -alpha, mut ctx)
+}
+
+priv fn negamax(board: Board, turn: Color, node: Node, alpha_input: i64, beta_input: i64, mut ctx: Context) -> i64 {
+    ctx.nodes += 1
+    let legal = legal_moves(ctx.g, board, turn, ctx.variant)
+    if legal.len == 0 {
+        for p in board.cells {
+            if belongs(p, turn) { return 0 }
+        }
+        return -MATE + node.ply.to_i64()
+    }
+    if node.depth == 0 { return evaluate(ctx.g, board, turn, ctx.variant) }
+    let alpha = alpha_input
+    let beta = beta_input
+    let slot = node.key & (TT_SIZE - 1)
+    let cached = ctx.table[slot].clone()
+    let hit = cached.key == node.key
+    if hit && cached.depth >= node.depth {
+        let score = tt_score(cached.score, node.ply, false)
+        match cached.flag {
+            .Exact => { return score },
+            .Lower => { alpha = std.num.max(alpha, score) },
+            .Upper => { beta = std.num.min(beta, score) },
+        }
+        if alpha >= beta { return score }
+    }
+    let hint: Option<Move> = if hit { .Some(cached.chosen) } else { .None }
+    order(mut legal, board, hint)
+    let best = -INF
+    let chosen = Move {}
+    for i in 0..legal.len {
+        let m = legal.items[i]
+        let score = child_score(board, turn, m, node, alpha, beta, mut ctx)
+        if score > best {
+            best = score
+            chosen = m
+        }
+        alpha = std.num.max(alpha, score)
+        if alpha >= beta { break }
+    }
+    let flag: Bound = if alpha >= beta { .Lower } else if best > alpha_input { .Exact } else { .Upper }
+    if ctx.table[slot].key == 0 || node.depth >= ctx.table[slot].depth {
+        let entry = Entry { key: node.key, depth: node.depth, score: tt_score(best, node.ply, true), flag, chosen }
+        ctx.table[slot] = entry
+    }
+    best
+}
+
+pub fn search(board: Board, turn: Color, depth_input: u64, variant: Variant, state: SearchState) -> SearchResult fails { NoMoves } {
+    let depth = std.num.clamp(depth_input, 1, MAX_DEPTH)
+    let ctx = Context {
+        g: Geometry.new(),
+        keys: Keys.new(),
+        variant,
+        table: Vec.filled(TT_SIZE, Entry {}),
+        history: state.history.clone(),
+    }
+    let legal = legal_moves(ctx.g, board, turn, variant)
+    if legal.len == 0 { fail NoMoves {} }
+    let node = Node { depth, clock: state.clock, key: hash(ctx.keys, board, turn) }
+    let best = -INF
+    let chosen = legal.items[0]
+    for i in 0..legal.len {
+        let m = legal.items[i]
+        let score = child_score(board, turn, m, node, best, INF, mut ctx)
+        if score > best {
+            best = score
+            chosen = m
+        }
+    }
+    SearchResult { chosen, score: best, depth, nodes: ctx.nodes }
+}

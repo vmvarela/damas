@@ -1,0 +1,173 @@
+namespace damas
+
+test "starting board" {
+    let b = initial()
+    let g = Geometry.new()
+    assert b.cells[0] == WHITE_PAWN && b.cells[31] == BLACK_PAWN && b.cells[12] == EMPTY
+    assert legal_moves(g, b, .White, .English).len == 7
+    assert evaluate(g, b, .White, .English) == 0
+}
+
+test "root search" {
+    let r = search(initial(), .White, 3, .English, SearchState {})?
+    assert r.nodes > 0
+    assert is_legal(Geometry.new(), initial(), .White, .English, r.chosen)
+}
+
+test "board coordinates and ascii" {
+    let b = initial()
+    for sq in 0..32 {
+        let rc = coords(sq)
+        assert square(rc.0, rc.1) == sq
+    }
+    let ascii = board_ascii(b)
+    assert ascii[0] == 119 && ascii[1] == 32 && ascii[25] == 46 && ascii[57] == 98
+}
+
+test "bounded move list" {
+    let moves = MoveList {}
+    let first = Move { origin: 9, target: 18, count: 1 }
+    first.captured[0] = 13
+    for _ in 0..257 { moves.add(first) }
+    assert moves.len == 256 && same_move(moves.items[0], first)
+}
+
+test "mandatory and complete chains" {
+    let g = Geometry.new()
+    let b = forced_board()
+    let moves = legal_moves(g, b, .White, .English)
+    assert moves.len == 1
+    let m = moves.items[0]
+    assert m.count == 2 && m.target == square(6, 6)
+    assert is_legal(g, b, .White, .English, m)
+    assert !is_legal(g, b, .Black, .English, m)
+    let next = apply(b, m)
+    assert next.cells[square(3, 3)] == EMPTY && next.cells[square(5, 5)] == EMPTY
+    assert next.cells[square(6, 6)] == WHITE_PAWN
+}
+
+test "promotion and forward-only pawn captures" {
+    let g = Geometry.new()
+    let b = Board {}
+    b.cells[square(6, 6)] = WHITE_PAWN
+    let moves = legal_moves(g, b, .White, .English)
+    assert moves.len == 2
+    assert apply(b, moves.items[0]).cells[moves.items[0].target] == WHITE_KING
+    b = Board {}
+    b.cells[square(3, 3)] = WHITE_PAWN
+    b.cells[square(2, 2)] = BLACK_PAWN
+    for v in [Variant.English, Variant.Spanish] {
+        let legal = legal_moves(g, b, .White, v)
+        assert legal.len == 2
+        for i in 0..legal.len {
+            assert legal.items[i].count == 0 && coords(legal.items[i].target).0 == 4
+        }
+    }
+}
+
+test "Spanish flying king and quantity law" {
+    let g = Geometry.new()
+    let b = Board {}
+    b.cells[square(4, 4)] = WHITE_KING
+    assert legal_moves(g, b, .White, .Spanish).len == 13
+    b = Board {}
+    b.cells[square(1, 1)] = WHITE_KING
+    b.cells[square(3, 3)] = BLACK_PAWN
+    let legal = legal_moves(g, b, .White, .Spanish)
+    assert legal.len == 4
+    for i in 0..legal.len {
+        assert legal.items[i].count == 1 && legal.items[i].captured[0].to_u64() == square(3, 3)
+    }
+    b = forced_board()
+    b.cells[square(4, 0)] = WHITE_PAWN
+    b.cells[square(5, 1)] = BLACK_PAWN
+    let longest = legal_moves(g, b, .White, .Spanish)
+    assert longest.len == 1 && longest.items[0].count == 2
+}
+
+test "Spanish quality law" {
+    let g = Geometry.new()
+    let b = Board {}
+    b.cells[square(2, 2)] = WHITE_PAWN
+    b.cells[square(3, 3)] = BLACK_KING
+    b.cells[square(2, 6)] = WHITE_PAWN
+    b.cells[square(3, 5)] = BLACK_PAWN
+    let moves = legal_moves(g, b, .White, .Spanish)
+    assert moves.len == 1 && moves.items[0].origin == square(2, 2)
+}
+
+test "generated games keep incremental hashes and legality" {
+    let g = Geometry.new()
+    let keys = Keys.new()
+    let seed: u64 = 42
+    for v in [Variant.English, Variant.Spanish] {
+        let b = initial()
+        let turn = Color.White
+        let checked: u64 = 0
+        for _ in 0..160 {
+            let legal = legal_moves(g, b, turn, v)
+            if legal.len == 0 {
+                b = initial()
+                turn = .White
+                continue
+            }
+            let m = legal.items[splitmix(mut seed) % legal.len]
+            assert is_legal(g, b, turn, v, m)
+            let key = hash(keys, b, turn)
+            let next = apply(b, m)
+            assert update_hash(keys, b, m, next, key) == hash(keys, next, opposite(turn))
+            b = next
+            turn = opposite(turn)
+            checked += 1
+        }
+        assert checked >= 100
+    }
+}
+
+test "evaluation golden scores" {
+    let g = Geometry.new()
+    let b = Board {}
+    b.cells[square(2, 2)] = WHITE_PAWN
+    b.cells[square(4, 4)] = WHITE_PAWN
+    b.cells[square(6, 6)] = BLACK_PAWN
+    assert evaluate(g, b, .White, .English) == 152
+    assert evaluate(g, b, .Black, .English) == -152
+    b = Board {}
+    b.cells[square(6, 6)] = WHITE_PAWN
+    assert evaluate(g, b, .White, .English) == 202
+    b = Board {}
+    b.cells[square(4, 4)] = WHITE_KING
+    assert evaluate(g, b, .White, .Spanish) == 544
+}
+
+test "threefold repetition from history" {
+    let b = Board {}
+    b.cells[square(4, 2)] = WHITE_KING
+    b.cells[square(4, 6)] = BLACK_KING
+    b.cells[square(6, 6)] = BLACK_PAWN
+    let child = b
+    child.cells[square(4, 2)] = EMPTY
+    child.cells[square(3, 1)] = WHITE_KING
+    let state = SearchState {}
+    state.history.insert(hash(Keys.new(), child, .Black), 2)
+    assert search(b, .White, 3, .English, state)?.score == 0
+}
+
+test "seven exact reference positions" {
+    let expected: [(u64, u64, u64, i64, u64); 7] = [
+        (10, 13, 0, 31, 134), (10, 13, 0, 31, 134), (9, 27, 2, 99999, 1),
+        (18, 31, 1, 99997, 13), (27, 30, 0, 99999, 2), (8, 17, 1, 0, 1), (18, 21, 0, 0, 0),
+    ]
+    let cases = corpus()
+    for i in 0..cases.len() {
+        let p = cases[i]
+        let r = search(p.board, .White, p.depth, p.variant, SearchState { clock: p.clock })?
+        let e = expected[i]
+        assert r.chosen.origin == e.0 && r.chosen.target == e.1 && r.chosen.count == e.2 && r.score == e.3 && r.nodes == e.4
+    }
+}
+
+test "no moves reports typed failure" {
+    let r = try search(Board {}, .White, 1, .English, SearchState {})
+    assert r.is_err()
+}

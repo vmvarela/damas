@@ -18,6 +18,44 @@ TARGETS = {
     "windows-amd64": ("x86_64-windows-gnu", "windows", "windows", "amd64", "x86_64-pc-windows-msvc"),
 }
 
+def odin_cross(tools, path, target, zt, cwd, env):
+    odin_target = {"linux-arm64": "linux_arm64", "macos-arm64": "darwin_arm64",
+                   "windows-amd64": "windows_amd64"}[target]
+    base = [tools["odin"], "build", ".", "-o:speed", f"-target:{odin_target}"]
+
+    def attempt(cmd, artifact):
+        artifact.unlink(missing_ok=True)
+        try:
+            p = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=300)
+            result = {"exit": p.returncode, "diagnostics": (p.stdout + p.stderr)[-3000:]}
+            if p.returncode == 0 and artifact.is_file():
+                result["artifact"] = subprocess.check_output(["file", "-b", artifact], text=True).strip()
+                result["size_bytes"] = artifact.stat().st_size
+            return result
+        except subprocess.TimeoutExpired:
+            return {"exit": None, "diagnostics": "300-second timeout"}
+
+    direct = attempt([*base, f"-out:{path}"], path)
+    if direct["exit"] == 0 and "executable" in direct.get("artifact", ""):
+        return {**direct, "linker": "Odin default"}
+    obj = path.with_suffix(".obj" if target == "windows-amd64" else ".o")
+    generated = attempt([*base, "-build-mode:obj", f"-out:{obj}"], obj)
+    result = {"exit": direct["exit"], "built": False, "direct_attempt": direct,
+              "object_attempt": generated, "diagnostics": direct["diagnostics"]}
+    # Use the same alternative cross C driver as Nim/Rust on Unix.
+    # Windows Odin objects target the MSVC ABI; do not pretend MinGW is a supported SDK.
+    if generated["exit"] == 0 and "artifact" in generated and target != "windows-amd64":
+        link = [tools["zig"], "cc", "-target", zt, str(obj), "-o", str(path), "-lc", "-lm"]
+        if target == "linux-arm64":
+            link += ["-ldl", "-lpthread"]
+        linked = attempt(link, path)
+        result["zig_link_attempt"] = linked
+        if linked["exit"] == 0 and "executable" in linked.get("artifact", ""):
+            result.update(linked)
+            result["built"] = True
+            result["linker"] = "Odin object + Zig C cross-driver"
+    return result
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -81,6 +119,11 @@ def main():
                             parser.error("Rust Windows linker not found")
                     child_env["CARGO_TARGET_" + triple.upper().replace("-", "_") + "_LINKER"] = linker
                     cmd = [tools[lang], "build", "--release", "--locked", "--offline", "--target", triple]
+                elif lang == "odin":
+                    print(target, lang, flush=True)
+                    results[target][lang] = odin_cross(tools, path, target, zt, ROOT / "poc/odin", child_env)
+                    args.output.write_text(json.dumps(results, indent=2) + "\n")
+                    continue
                 else:
                     cwd = ROOT / "poc/blood"
                     cmd = [tools[lang], "build", "--release", "--opt=3", "--target", bt, "-o", str(path)]

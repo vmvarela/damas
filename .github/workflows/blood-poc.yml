@@ -5,6 +5,7 @@ on:
     paths:
       - "poc/blood/**"
       - "poc/rust/**"
+      - "poc/odin/**"
       - ".github/workflows/blood-poc.yml"
   workflow_dispatch:
 
@@ -43,3 +44,17 @@ jobs:
       - run: cargo +1.101.0 fmt --all -- --check
       - run: cargo +1.101.0 clippy --release --locked --offline --all-targets -- -D warnings
       - run: cargo +1.101.0 test --release --locked --offline
+  odin:
+    name: Odin native / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: python poc/blood/native_smoke.py odin

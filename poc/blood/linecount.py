@@ -10,18 +10,19 @@ ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("prior_count", ROOT / "poc/go/linecount.py")
 prior = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(prior)
-SOURCES = {**prior.SOURCES, "blood": ["poc/blood/core.blood", "poc/blood/search.blood"], "rust": ["poc/rust/src/lib.rs"]}
+SOURCES = {**prior.SOURCES, "blood": ["poc/blood/core.blood", "poc/blood/search.blood"], "rust": ["poc/rust/src/lib.rs"], "odin": ["poc/odin/core.odin", "poc/odin/search.odin"]}
 TESTS = {
     "zig": ["src/core/engine_tests.zig"],
     "nim": ["poc/nim/tests/test_rules.nim", "poc/nim/tests/test_search.nim"],
     "go": ["poc/go/core/core_test.go"],
     "blood": ["poc/blood/core_tests.blood"],
     "rust": ["poc/rust/tests/engine.rs", "poc/rust/tests/cli.rs"],
+    "odin": ["poc/odin/core_test.odin"],
 }
 CLI = {"zig": "src/core/nim_compare.zig", "nim": "poc/nim/src/compare.nim",
-       "go": "poc/go/cmd/compare/main.go", "blood": "poc/blood/main.blood", "rust": "poc/rust/src/main.rs"}
+       "go": "poc/go/cmd/compare/main.go", "blood": "poc/blood/main.blood", "rust": "poc/rust/src/main.rs", "odin": "poc/odin/main.odin"}
 CONFIG = {"zig": [], "nim": [], "go": ["poc/go/go.mod"],
-          "blood": ["poc/blood/package.blood", "poc/blood/blood-lint.json"], "rust": ["poc/rust/Cargo.toml"]}
+          "blood": ["poc/blood/package.blood", "poc/blood/blood-lint.json"], "rust": ["poc/rust/Cargo.toml"], "odin": []}
 
 
 def count(path, lang):

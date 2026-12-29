@@ -10,3 +10,5 @@ nim c -d:release --hints:off "--nimcache:$work/nim-search" "--out:$work/nim-sear
 (cd poc/go && go test ./... -count=1)
 (cd poc/blood && blood test --all-reaching --release && blood check && blood lint)
 (cd poc/rust && cargo test --release --locked --offline && cargo fmt --all -- --check && cargo clippy --release --locked --offline --all-targets -- -D warnings)
+odin check poc/odin -vet
+odin test poc/odin -o:speed -vet "-out:$work/odin-tests"

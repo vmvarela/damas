@@ -24,12 +24,14 @@ def main():
     for name in LANGUAGES:
         parser.add_argument("--" + name, default="cargo" if name == "rust" else name)
     parser.add_argument("--only", choices=LANGUAGES, help="update one language, retaining any existing results")
+    parser.add_argument("--target", choices=TARGETS, help="update one target")
+    parser.add_argument("--rust-windows-linker", help="optional MinGW-w64 compiler for Rust Windows GNU")
     parser.add_argument("--output", type=Path, default=ROOT / "poc/blood/portability.json")
     args = parser.parse_args()
     tools = {name: shutil.which(getattr(args, name)) for name in LANGUAGES}
     if not all(tools.values()):
         parser.error(f"tools not found: {tools}")
-    results = json.loads(args.output.read_text()) if args.only and args.output.exists() else {}
+    results = json.loads(args.output.read_text()) if (args.only or args.target) and args.output.exists() else {}
     with tempfile.TemporaryDirectory(prefix="damas-cross-") as tmp:
         base = Path(tmp)
         env = os.environ.copy()
@@ -41,6 +43,8 @@ def main():
                    HOME=str(base / "home"), ZIG_GLOBAL_CACHE_DIR=str(base / "zig-cache"))
         Path(env["HOME"]).mkdir()
         for target, (zt, nos, gos, cpu, bt) in TARGETS.items():
+            if args.target and args.target != target:
+                continue
             results.setdefault(target, {})
             wrapper = base / "cross-cc"
             wrapper.write_text("#!/bin/sh\nexec " + shlex.quote(tools["zig"]) +
@@ -70,7 +74,12 @@ def main():
                     triple = "x86_64-pc-windows-gnu" if gos == "windows" else bt
                     target_dir = base / "rust"
                     child_env.update(CARGO_TARGET_DIR=str(target_dir))
-                    child_env["CARGO_TARGET_" + triple.upper().replace("-", "_") + "_LINKER"] = str(wrapper)
+                    linker = str(wrapper)
+                    if gos == "windows" and args.rust_windows_linker:
+                        linker = shutil.which(args.rust_windows_linker)
+                        if not linker:
+                            parser.error("Rust Windows linker not found")
+                    child_env["CARGO_TARGET_" + triple.upper().replace("-", "_") + "_LINKER"] = linker
                     cmd = [tools[lang], "build", "--release", "--locked", "--offline", "--target", triple]
                 else:
                     cwd = ROOT / "poc/blood"
@@ -92,6 +101,11 @@ def main():
                         result["built"] = False
                 except subprocess.TimeoutExpired:
                     result = {"built": False, "diagnostics": "300-second timeout"}
+                if lang == "rust":
+                    result["linker"] = "MinGW-w64" if gos == "windows" and args.rust_windows_linker else "Zig C cross-driver"
+                    if gos == "windows" and args.rust_windows_linker and lang in results[target]:
+                        previous = results[target][lang]
+                        result["zig_attempt"] = previous.get("zig_attempt", previous)
                 results[target][lang] = result
                 args.output.write_text(json.dumps(results, indent=2) + "\n")
 

@@ -18,7 +18,8 @@
       "zig": "0.17.0",
       "nim": "Nim Compiler Version 2.4.2 [Linux: amd64]\nCompiled at 2026-11-13\nCopyright (c) 2006-2026 by Andreas Rumpf\n\ngit hash: b27dcb4f70883978e984e427cc24b64eeb7c875f\nactive boot switches: -d:release",
       "go": "go version go1.27.5 linux/amd64",
-      "blood": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)"
+      "blood": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)",
+      "rust": "cargo 1.101.0 (6b5fa4792 2026-12-16); rustc 1.101.0 (4fe83d837 2026-12-22)"
     }
   },
   "rounds": 30,
@@ -28,258 +29,258 @@
     "zig": {
       "clean": [
         {
-          "seconds": 34.91935631600006,
+          "seconds": 29.265323877000014,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 29.358845552999924,
+          "seconds": 36.67322801800003,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 27.609629792999954,
+          "seconds": 45.66075285200009,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 21.863720247999936,
+          "seconds": 16.451523339999994,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 19.455524271999934,
+          "seconds": 34.99221385499999,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 21.259998951999933,
+          "seconds": 25.422978023999917,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 0.35654372799990597,
+          "seconds": 0.7840687130000106,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.6716813379999849,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.7702027240000007,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.24662379400001555,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.7860039660000666,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.6591471130000173,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.6636498259999826,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.9186797889999525,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.6717289079999773,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 2564,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.4170547759999863,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2628,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.2412839900000563,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2628,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.7056839310000669,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2564,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.350481660000014,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2624,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.2985437379998075,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2628,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.6928386230001706,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2624,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.33457370399992215,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2624,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.2873719929998515,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2624,
           "nodes": 107190
         }
       ],
       "size_bytes": 284440,
       "build_summary": {
         "clean": {
-          "median": 29.358845552999924,
-          "min": 27.609629792999954,
-          "max": 34.91935631600006,
-          "mad": 1.74921575999997
+          "median": 36.67322801800003,
+          "min": 29.265323877000014,
+          "max": 45.66075285200009,
+          "mad": 7.407904141000017
         },
         "incremental": {
-          "median": 21.259998951999933,
-          "min": 19.455524271999934,
-          "max": 21.863720247999936,
-          "mad": 0.6037212960000033
+          "median": 25.422978023999917,
+          "min": 16.451523339999994,
+          "max": 34.99221385499999,
+          "mad": 8.971454683999923
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.350481660000014,
-          "min": 0.2412839900000563,
-          "max": 0.7056839310000669,
-          "mad": 0.06310966700016252
+          "median": 0.6717289079999773,
+          "min": 0.24662379400001555,
+          "max": 0.9186797889999525,
+          "mad": 0.09847381600002336
         },
         "peak_rss_kib": {
-          "median": 2624,
+          "median": 2632,
           "min": 2564,
-          "max": 2628,
-          "mad": 4
+          "max": 2632,
+          "mad": 0
         }
       }
     },
     "nim": {
       "clean": [
         {
-          "seconds": 10.083579194000095,
+          "seconds": 7.145036103999985,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 11.51536927699999,
+          "seconds": 9.566965363999998,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 9.976153662999877,
+          "seconds": 9.531154593999986,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 5.42691916800004,
+          "seconds": 2.3188270580000108,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 5.790360818999943,
+          "seconds": 4.454355958000008,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 2.845149911999897,
+          "seconds": 5.764964579000093,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 0.7634589419999429,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.7606134679999741,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.8448088290001579,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.5404869799999688,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.8726999420000539,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10240,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.1371650630001113,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.9240767020000931,
+          "seconds": 1.2142559200000278,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10368,
           "nodes": 107190
         },
         {
-          "seconds": 1.0844106010001724,
+          "seconds": 0.8361191159999635,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10368,
           "nodes": 107190
         },
         {
-          "seconds": 0.6742371289999483,
+          "seconds": 1.1698425560000487,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10496,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.8216447549999657,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10368,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.371328564999999,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10496,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.1508704479999778,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10496,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.3079871379999304,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10368,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.5777559320000591,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10496,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.5482800490000272,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10368,
           "nodes": 107190
         }
       ],
       "size_bytes": 97048,
       "build_summary": {
         "clean": {
-          "median": 10.083579194000095,
-          "min": 9.976153662999877,
-          "max": 11.51536927699999,
-          "mad": 0.10742553100021723
+          "median": 9.531154593999986,
+          "min": 7.145036103999985,
+          "max": 9.566965363999998,
+          "mad": 0.03581077000001187
         },
         "incremental": {
-          "median": 5.42691916800004,
-          "min": 2.845149911999897,
-          "max": 5.790360818999943,
-          "mad": 0.3634416509999028
+          "median": 4.454355958000008,
+          "min": 2.3188270580000108,
+          "max": 5.764964579000093,
+          "mad": 1.3106086210000853
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.8726999420000539,
-          "min": 0.6742371289999483,
-          "max": 1.5404869799999688,
-          "mad": 0.11208647400007976
+          "median": 1.2142559200000278,
+          "min": 0.5777559320000591,
+          "max": 1.8216447549999657,
+          "mad": 0.1570726449999711
         },
         "peak_rss_kib": {
-          "median": 10496,
-          "min": 10240,
+          "median": 10368,
+          "min": 10368,
           "max": 10496,
           "mad": 0
         }
@@ -288,227 +289,227 @@
     "go": {
       "clean": [
         {
-          "seconds": 28.79590017700002,
+          "seconds": 15.061770667000019,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 23.826090697999916,
+          "seconds": 24.43463431600003,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 19.577473457999986,
+          "seconds": 41.251462167,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 0.757677555999976,
+          "seconds": 0.3857396899999799,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 0.48490492799999174,
+          "seconds": 0.5341474879999737,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 0.6714571089999026,
+          "seconds": 1.3148085679999895,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 0.8970421149999765,
+          "seconds": 0.6810835320000024,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12312,
+          "peak_rss_kib": 11980,
           "nodes": 107190
         },
         {
-          "seconds": 0.7513221460001205,
+          "seconds": 0.9628356979999353,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12360,
+          "peak_rss_kib": 12296,
           "nodes": 107190
         },
         {
-          "seconds": 0.8342028890001529,
+          "seconds": 0.8943722239999943,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 13492,
+          "peak_rss_kib": 12660,
           "nodes": 107190
         },
         {
-          "seconds": 1.015877350999972,
+          "seconds": 0.8541036210000357,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 13596,
+          "peak_rss_kib": 10940,
           "nodes": 107190
         },
         {
-          "seconds": 0.9315504950000104,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 13440,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.2141353839999738,
+          "seconds": 0.6496071709999569,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 12192,
           "nodes": 107190
         },
         {
-          "seconds": 0.8150986010000452,
+          "seconds": 0.7920888319999904,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 15036,
+          "peak_rss_kib": 13352,
           "nodes": 107190
         },
         {
-          "seconds": 0.5351951860000099,
+          "seconds": 0.6046169210000016,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12248,
+          "peak_rss_kib": 12216,
           "nodes": 107190
         },
         {
-          "seconds": 0.9306238760000269,
+          "seconds": 0.6606689620000452,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 14144,
+          "peak_rss_kib": 11868,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.7859549260000449,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10972,
           "nodes": 107190
         }
       ],
       "size_bytes": 1568928,
       "build_summary": {
         "clean": {
-          "median": 23.826090697999916,
-          "min": 19.577473457999986,
-          "max": 28.79590017700002,
-          "mad": 4.2486172399999305
+          "median": 24.43463431600003,
+          "min": 15.061770667000019,
+          "max": 41.251462167,
+          "mad": 9.37286364900001
         },
         "incremental": {
-          "median": 0.6714571089999026,
-          "min": 0.48490492799999174,
-          "max": 0.757677555999976,
-          "mad": 0.08622044700007336
+          "median": 0.5341474879999737,
+          "min": 0.3857396899999799,
+          "max": 1.3148085679999895,
+          "mad": 0.14840779799999382
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.8970421149999765,
-          "min": 0.5351951860000099,
-          "max": 1.2141353839999738,
-          "mad": 0.08194351399993138
+          "median": 0.7859549260000449,
+          "min": 0.6046169210000016,
+          "max": 0.9628356979999353,
+          "mad": 0.10841729799994937
         },
         "peak_rss_kib": {
-          "median": 13440,
-          "min": 12192,
-          "max": 15036,
-          "mad": 1080
+          "median": 12192,
+          "min": 10940,
+          "max": 13352,
+          "mad": 324
         }
       }
     },
     "blood": {
       "clean": [
         {
-          "seconds": 18.624111247999963,
+          "seconds": 8.895278807000011,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         },
         {
-          "seconds": 11.568361815999992,
+          "seconds": 16.016531918,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         },
         {
-          "seconds": 13.518095627999969,
+          "seconds": 17.673117648000016,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         }
       ],
       "incremental": [
         {
-          "seconds": 2.3280461790000118,
+          "seconds": 3.474668560999987,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         },
         {
-          "seconds": 2.1696576279999817,
+          "seconds": 2.251629825000009,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         },
         {
-          "seconds": 3.6846879119999585,
+          "seconds": 2.9966941820000557,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-four-fupw5f6d/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
         }
       ],
       "execute": [
         {
-          "seconds": 0.5581156630000805,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5388,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.5330341730000328,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5376,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.28399403000003076,
+          "seconds": 0.34141336800007593,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
           "nodes": 107190
         },
         {
-          "seconds": 0.3354507710000689,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5376,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.5676633499999753,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5412,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.5783726629999819,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5412,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.3677845479999178,
+          "seconds": 0.8640699910000649,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5404,
           "nodes": 107190
         },
         {
-          "seconds": 0.4180638180000642,
+          "seconds": 0.7495189659999824,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 5400,
+          "peak_rss_kib": 5412,
           "nodes": 107190
         },
         {
-          "seconds": 0.3430436029998418,
+          "seconds": 0.6059287269999913,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5376,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3187084149999464,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5412,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.31328194599996095,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5412,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.33348085000000083,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5384,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3263780989999532,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5412,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.517347678999954,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
@@ -518,34 +519,165 @@
       "size_bytes": 165632,
       "build_summary": {
         "clean": {
-          "median": 13.518095627999969,
-          "min": 11.568361815999992,
-          "max": 18.624111247999963,
-          "mad": 1.9497338119999768
+          "median": 16.016531918,
+          "min": 8.895278807000011,
+          "max": 17.673117648000016,
+          "mad": 1.6565857300000175
         },
         "incremental": {
-          "median": 2.3280461790000118,
-          "min": 2.1696576279999817,
-          "max": 3.6846879119999585,
-          "mad": 0.15838855100003002
+          "median": 2.9966941820000557,
+          "min": 2.251629825000009,
+          "max": 3.474668560999987,
+          "mad": 0.47797437899993156
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.4180638180000642,
-          "min": 0.28399403000003076,
-          "max": 0.5783726629999819,
-          "mad": 0.11497035499996855
+          "median": 0.34141336800007593,
+          "min": 0.31328194599996095,
+          "max": 0.8640699910000649,
+          "mad": 0.02813142200011498
         },
         "peak_rss_kib": {
-          "median": 5404,
+          "median": 5412,
           "min": 5376,
           "max": 5412,
+          "mad": 0
+        }
+      }
+    },
+    "rust": {
+      "clean": [
+        {
+          "seconds": 3.3708307009999885,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.23s\n"
+        },
+        {
+          "seconds": 3.85761598900001,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.82s\n"
+        },
+        {
+          "seconds": 4.185579061999988,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 4.14s\n"
+        }
+      ],
+      "incremental": [
+        {
+          "seconds": 0.7403487020000057,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.68s\n"
+        },
+        {
+          "seconds": 0.715298018999988,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.67s\n"
+        },
+        {
+          "seconds": 0.9367593530000704,
+          "exit": 0,
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.90s\n"
+        }
+      ],
+      "execute": [
+        {
+          "seconds": 0.26772409600005176,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3116,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.4352524450000601,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3108,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.34502601799999866,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3120,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3891750039999806,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3100,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.4819286719999809,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3112,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.18920686000001297,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3116,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.20532962000004318,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3156,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.18768102399997133,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3132,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.44187689599993973,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3020,
+          "nodes": 107190
+        }
+      ],
+      "size_bytes": 384008,
+      "build_summary": {
+        "clean": {
+          "median": 3.85761598900001,
+          "min": 3.3708307009999885,
+          "max": 4.185579061999988,
+          "mad": 0.32796307299997807
+        },
+        "incremental": {
+          "median": 0.7403487020000057,
+          "min": 0.715298018999988,
+          "max": 0.9367593530000704,
+          "mad": 0.02505068300001767
+        }
+      },
+      "execution_summary": {
+        "seconds": {
+          "median": 0.34502601799999866,
+          "min": 0.18768102399997133,
+          "max": 0.4819286719999809,
+          "mad": 0.09685087799994108
+        },
+        "peak_rss_kib": {
+          "median": 3116,
+          "min": 3020,
+          "max": 3156,
           "mad": 8
         }
       }
     }
   },
+  "execution_memory_method": "GNU time maximum resident set size (KiB)",
   "golden": {
     "opening-english": [
       10,
@@ -801,9 +933,59 @@
         0,
         0
       ]
+    },
+    "rust": {
+      "opening-english": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "opening-spanish": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "forced-capture": [
+        9,
+        27,
+        2,
+        99999,
+        1
+      ],
+      "flying-king": [
+        18,
+        31,
+        1,
+        99997,
+        13
+      ],
+      "promotion": [
+        27,
+        30,
+        0,
+        99999,
+        2
+      ],
+      "stalemate": [
+        8,
+        17,
+        1,
+        0,
+        1
+      ],
+      "draw-clock": [
+        18,
+        21,
+        0,
+        0,
+        0
+      ]
     }
   },
-  "execution_memory_method": "GNU time maximum resident set size (KiB)",
   "source_lines": {
     "zig": {
       "core": 736,
@@ -831,85 +1013,13 @@
       "tests": 160,
       "comparator": 72,
       "config": 6
+    },
+    "rust": {
+      "core": 648,
+      "tests": 240,
+      "comparator": 85,
+      "config": 7
     }
   },
-  "initial_wall_time_only": {
-    "zig": {
-      "seconds": [
-        0.3485912460000691,
-        0.366034837999905,
-        0.2917743309999423,
-        0.7474946100001034,
-        0.2706596000000445,
-        0.41529958700016323,
-        0.4560039489999781,
-        0.37845093499981886,
-        0.48532022400013375
-      ],
-      "summary": {
-        "median": 0.37845093499981886,
-        "min": 0.2706596000000445,
-        "max": 0.7474946100001034,
-        "mad": 0.07755301400015924
-      }
-    },
-    "nim": {
-      "seconds": [
-        0.7292614790001153,
-        0.9361440119998861,
-        0.9174898239998583,
-        1.0708782829999564,
-        0.7776729900001556,
-        0.7934126349998678,
-        0.7848731589999716,
-        0.8132479299999886,
-        1.0606737870000416
-      ],
-      "summary": {
-        "median": 0.8132479299999886,
-        "min": 0.7292614790001153,
-        "max": 1.0708782829999564,
-        "mad": 0.08398645099987334
-      }
-    },
-    "go": {
-      "seconds": [
-        0.4770496080000157,
-        0.6103680290000284,
-        0.6246828910000204,
-        0.7103259420000541,
-        0.5955721179998363,
-        0.4945493139998689,
-        0.5668990000001486,
-        0.437737449999986,
-        0.6789718830000311
-      ],
-      "summary": {
-        "median": 0.5955721179998363,
-        "min": 0.437737449999986,
-        "max": 0.7103259420000541,
-        "mad": 0.08339976500019475
-      }
-    },
-    "blood": {
-      "seconds": [
-        0.3678085139999894,
-        0.3963656669998272,
-        0.42776004200004536,
-        1.237054328999875,
-        0.3229168220000247,
-        0.5844391310001811,
-        0.4809105560000262,
-        0.34414102400000957,
-        0.456214325000019
-      ],
-      "summary": {
-        "median": 0.42776004200004536,
-        "min": 0.3229168220000247,
-        "max": 1.237054328999875,
-        "mad": 0.05995152800005599
-      }
-    }
-  },
-  "measurement_note": "Compilation samples are from the first controlled run. Initial execution wall times are preserved separately; its direct wait4 RSS was rejected due to the inherited Python RSS floor. Execution was repeated after rebuilding pristine comparators with the same flags and verifying their exact sizes and golden outputs; GNU time measures executable RSS. No cross builds ran concurrently with the timing passes."
+  "measurement_note": "All five languages were rebuilt and timed together on a fresh Linux cloud VM of the same CPU model; no timing samples from the previous four-language run were mixed. The previous report remains available at commit 2a4325d03b863cfe94e68d1c9f93cafd9baa207e."
 }

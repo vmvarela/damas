@@ -22,28 +22,31 @@ TARGETS = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in LANGUAGES:
-        parser.add_argument("--" + name, default=name)
+        parser.add_argument("--" + name, default="cargo" if name == "rust" else name)
+    parser.add_argument("--only", choices=LANGUAGES, help="update one language, retaining any existing results")
     parser.add_argument("--output", type=Path, default=ROOT / "poc/blood/portability.json")
     args = parser.parse_args()
     tools = {name: shutil.which(getattr(args, name)) for name in LANGUAGES}
     if not all(tools.values()):
         parser.error(f"tools not found: {tools}")
-    results = {}
+    results = json.loads(args.output.read_text()) if args.only and args.output.exists() else {}
     with tempfile.TemporaryDirectory(prefix="damas-cross-") as tmp:
         base = Path(tmp)
         env = os.environ.copy()
+        env.setdefault("RUSTUP_HOME", str(Path.home() / ".rustup"))
+        env.setdefault("CARGO_HOME", str(Path.home() / ".cargo"))
         env.update(GOCACHE=str(base / "go-cache"), GOPATH=str(base / "gopath"),
                    CGO_ENABLED="0", GOTOOLCHAIN="local", BLOOD_CPU="generic",
                    BLOOD_DB=str(base / "blood-db"), XDG_CACHE_HOME=str(base / "xdg"),
                    HOME=str(base / "home"), ZIG_GLOBAL_CACHE_DIR=str(base / "zig-cache"))
         Path(env["HOME"]).mkdir()
         for target, (zt, nos, gos, cpu, bt) in TARGETS.items():
-            results[target] = {}
+            results.setdefault(target, {})
             wrapper = base / "cross-cc"
             wrapper.write_text("#!/bin/sh\nexec " + shlex.quote(tools["zig"]) +
                                " cc -target " + shlex.quote(zt) + ' "$@"\n')
             wrapper.chmod(0o755)
-            for lang in LANGUAGES:
+            for lang in (args.only,) if args.only else LANGUAGES:
                 path = base / (lang + ("-cross.exe" if gos == "windows" else "-cross"))
                 path.unlink(missing_ok=True)
                 cwd = ROOT
@@ -62,6 +65,13 @@ def main():
                     child_env.update(GOOS=gos, GOARCH=cpu)
                     cmd = [tools[lang], "build", "-buildvcs=false", "-trimpath", "-ldflags=-s -w", "-o",
                            str(path), "./cmd/compare"]
+                elif lang == "rust":
+                    cwd = ROOT / "poc/rust"
+                    triple = "x86_64-pc-windows-gnu" if gos == "windows" else bt
+                    target_dir = base / "rust"
+                    child_env.update(CARGO_TARGET_DIR=str(target_dir))
+                    child_env["CARGO_TARGET_" + triple.upper().replace("-", "_") + "_LINKER"] = str(wrapper)
+                    cmd = [tools[lang], "build", "--release", "--locked", "--offline", "--target", triple]
                 else:
                     cwd = ROOT / "poc/blood"
                     cmd = [tools[lang], "build", "--release", "--opt=3", "--target", bt, "-o", str(path)]
@@ -69,6 +79,10 @@ def main():
                 try:
                     p = subprocess.run(cmd, cwd=cwd, env=child_env, capture_output=True,
                                        text=True, timeout=300)
+                    if p.returncode == 0 and lang == "rust":
+                        built = target_dir / triple / "release" / ("damas-rust-poc.exe" if gos == "windows" else "damas-rust-poc")
+                        if built.is_file():
+                            shutil.copy2(built, path)
                     result = {"exit": p.returncode,
                               "diagnostics": (p.stdout + p.stderr)[-3000:]}
                     if p.returncode == 0 and path.is_file():

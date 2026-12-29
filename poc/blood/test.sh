@@ -9,3 +9,4 @@ nim c -d:release --hints:off "--nimcache:$work/nim-rules" "--out:$work/nim-rules
 nim c -d:release --hints:off "--nimcache:$work/nim-search" "--out:$work/nim-search" -r poc/nim/tests/test_search.nim
 (cd poc/go && go test ./... -count=1)
 (cd poc/blood && blood test --all-reaching --release && blood check && blood lint)
+(cd poc/rust && cargo test --release --locked --offline && cargo fmt --all -- --check && cargo clippy --release --locked --offline --all-targets -- -D warnings)

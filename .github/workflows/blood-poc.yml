@@ -1,9 +1,10 @@
-name: Blood POC — native portability
+name: Core POC — native portability
 
 on:
   pull_request:
     paths:
       - "poc/blood/**"
+      - "poc/rust/**"
       - ".github/workflows/blood-poc.yml"
   workflow_dispatch:
 
@@ -25,3 +26,20 @@ jobs:
         with:
           python-version: "3.13"
       - run: python poc/blood/native_smoke.py
+  rust:
+    name: Rust native / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    defaults:
+      run:
+        working-directory: poc/rust
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install 1.101.0 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.101.0 fmt --all -- --check
+      - run: cargo +1.101.0 clippy --release --locked --offline --all-targets -- -D warnings
+      - run: cargo +1.101.0 test --release --locked --offline

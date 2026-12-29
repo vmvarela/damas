@@ -29,20 +29,20 @@ EDIT = {
 FIXTURE = re.compile(r"^([^:\n]+):(\d+):(\d+):(\d+):(-?\d+):(\d+)$", re.M)
 
 
-def run(command, cwd, env, allow_failure=False):
-    """wait4 measures each process separately, unlike cumulative getrusage."""
-    with tempfile.TemporaryFile() as output:
+def run(command, cwd, env, time_tool=None):
+    """GNU time measures the executable's own RSS, not its Python parent."""
+    with tempfile.NamedTemporaryFile() as rss:
+        if time_tool:
+            command = [time_tool, "-f", "%M", "-o", rss.name, "--", *command]
         start = time.perf_counter()
-        proc = subprocess.Popen(command, cwd=cwd, env=env, stdout=output, stderr=output)
-        _, status, usage = os.wait4(proc.pid, 0)
-        proc.returncode = os.waitstatus_to_exitcode(status)
-        elapsed = time.perf_counter() - start
-        output.seek(0)
-        text = output.read().decode(errors="replace")
-    if proc.returncode and not allow_failure:
-        raise RuntimeError(f"{command}: exit {proc.returncode}\n{text[-5000:]}")
-    return {"seconds": elapsed, "peak_rss_kib": usage.ru_maxrss,
-            "exit": proc.returncode, "output": text}
+        proc = subprocess.run(command, cwd=cwd, env=env, capture_output=True, text=True, timeout=300)
+        result = {"seconds": time.perf_counter() - start, "exit": proc.returncode,
+                  "output": proc.stdout + proc.stderr}
+        if proc.returncode:
+            raise RuntimeError(f"{command}: exit {proc.returncode}\n{result['output'][-5000:]}")
+        if time_tool:
+            result["peak_rss_kib"] = int(Path(rss.name).read_text().strip())
+        return result
 
 
 def config(language, checkout, cache, out, tools):
@@ -89,6 +89,8 @@ def main():
     parser.add_argument("--build-trials", type=int, default=3)
     parser.add_argument("--output", type=Path, default=ROOT / "poc/blood/results.json")
     parser.add_argument("--temp-dir", type=Path)
+    parser.add_argument("--time", default="time", help="GNU time executable")
+    parser.add_argument("--reuse-build-report", type=Path, help="repeat execution only; keep completed compilation samples")
     for name in LANGUAGES:
         parser.add_argument("--" + name, default=name)
     args = parser.parse_args()
@@ -97,6 +99,9 @@ def main():
     tools = {name: shutil.which(getattr(args, name)) for name in LANGUAGES}
     if not all(tools.values()):
         parser.error(f"tools not found: {tools}")
+    time_tool = shutil.which(args.time)
+    if not time_tool:
+        parser.error("GNU time is required for executable-only peak RSS")
     versions = {name: run([exe, "version" if name in ("zig", "go") else "--version"],
                           ROOT, os.environ)["output"].strip() for name, exe in tools.items()}
     cpu = Path("/proc/cpuinfo").read_text().split("model name", 1)[-1].splitlines()[0].split(":")[-1].strip()
@@ -108,6 +113,22 @@ def main():
               "build_trials": args.build_trials, "languages": {
                   name: {"clean": [], "incremental": [], "execute": []} for name in LANGUAGES}}
 
+    if args.reuse_build_report:
+        previous = json.loads(args.reuse_build_report.read_text())
+        for key in ("environment", "rounds", "trials", "build_trials"):
+            if previous[key] != report[key]:
+                parser.error(f"build report mismatch: {key}")
+        report = previous
+        for name in LANGUAGES:
+            result = report["languages"][name]
+            if any(len(result[phase]) != args.build_trials for phase in ("clean", "incremental")):
+                parser.error("build report incomplete")
+            result["execute"] = []
+            result.pop("execution_summary", None)
+            for phase in ("clean", "incremental"):
+                for sample in result[phase]:
+                    sample.pop("peak_rss_kib", None)
+    report["execution_memory_method"] = "GNU time maximum resident set size (KiB)"
     def save():
         args.output.write_text(json.dumps(report, indent=2) + "\n")
 
@@ -122,7 +143,17 @@ def main():
         bins = base / "bins"
         bins.mkdir()
         # Rotate order across rounds to mitigate host load and thermal drift.
-        for trial in range(args.build_trials):
+        if args.reuse_build_report:
+            for name in LANGUAGES:
+                cache = base / "cache"
+                out = bins / name
+                cmd, cwd, env = config(name, checkout, cache, out, tools)
+                print(f"rebuild {name} for execution", flush=True)
+                run(cmd, cwd, env)
+                if out.stat().st_size != report["languages"][name]["size_bytes"]:
+                    raise RuntimeError(f"{name}: rebuilt artifact size differs")
+                shutil.rmtree(cache)
+        for trial in range(0 if args.reuse_build_report else args.build_trials):
             for name in LANGUAGES[trial % 4:] + LANGUAGES[:trial % 4]:
                 cache = base / "cache"
                 out = bins / name
@@ -165,7 +196,7 @@ def main():
         for trial in range(args.trials):
             for name in LANGUAGES[trial % 4:] + LANGUAGES[:trial % 4]:
                 print(f"execute {name} {trial+1}", flush=True)
-                result = run([str(bins / name), "--bench", str(args.rounds)], ROOT, os.environ)
+                result = run([str(bins / name), "--bench", str(args.rounds)], ROOT, os.environ, time_tool)
                 m = re.search(r"^BENCH:(\d+)$", result["output"], re.M)
                 if not m:
                     raise RuntimeError(result["output"])

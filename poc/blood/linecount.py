@@ -39,6 +39,19 @@ def zig_embedded_tests(path):
     return count_tests
 
 
+def zig_function_lines(name):
+    """Count explicitly identified top-level minimax functions."""
+    lines = (ROOT / "src/core/engine/minimax.zig").read_text().splitlines()
+    depth = result = 0
+    for line in lines:
+        code = line.split("//", 1)[0].strip()
+        if depth or code.startswith((f"pub fn {name}(", f"fn {name}(")):
+            if code:
+                result += 1
+            depth += code.count("{") - code.count("}")
+    return result
+
+
 def main():
     report = {}
     for lang, files in SOURCES.items():
@@ -49,7 +62,13 @@ def main():
             "config": sum(count(p, lang) for p in CONFIG[lang]),
         }
         if lang == "zig":
-            report[lang]["tests"] += sum(zig_embedded_tests(p) for p in files)
+            helpers = sum(zig_function_lines(n) for n in ("evaluateMaterial", "sidePositional"))
+            timed = zig_function_lines("search")
+            report[lang]["tests"] += sum(zig_embedded_tests(p) for p in files) + helpers
+            report[lang]["core_raw"] = report[lang]["core"]
+            report[lang]["core"] -= helpers + timed
+            report[lang]["excluded_test_helpers"] = helpers
+            report[lang]["excluded_timed_entrypoint"] = timed
     print(json.dumps(report, indent=2))
 
 

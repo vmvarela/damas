@@ -1,0 +1,77 @@
+{
+  "linux-arm64": {
+    "zig": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped",
+      "size_bytes": 255136
+    },
+    "nim": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped",
+      "size_bytes": 577608
+    },
+    "go": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=fvv9eHYchQYF3XfRWwtO/g5glLjRYsoKXGJbmHHjV/gquDt4BRNP8b0lZNT-aX/rkCW8Gb1Kg1T9voowt5i, BuildID[sha1]=24d4622126f8e6c864579922e0455269447564a9, stripped",
+      "size_bytes": 1573024
+    },
+    "blood": {
+      "exit": 1,
+      "diagnostics": "error: native link failed for damas.main -> /tmp/damas-cross-gcs55fdf/blood-cross\nlink /tmp/damas-cross-gcs55fdf/blood-cross: exited 1\nld.lld: error: cannot open Scrt1.o: No such file or directory\nld.lld: error: cannot open crti.o: No such file or directory\nld.lld: error: cannot open crtbeginS.o: No such file or directory\nld.lld: error: unable to find library -lm\nld.lld: error: unable to find library -ldl\nld.lld: error: unable to find library -lpthread\nld.lld: error: unable to find library -lgcc\nld.lld: error: unable to find library -lgcc_s\nld.lld: error: unable to find library -lc\nld.lld: error: unable to find library -lgcc\nld.lld: error: unable to find library -lgcc_s\nld.lld: error: cannot open crtendS.o: No such file or directory\nld.lld: error: cannot open crtn.o: No such file or directory\nclang-19: error: linker command failed with exit code 1 (use -v to see invocation)\n\nhint: linking for `aarch64-unknown-linux-gnu` hit a mismatched or missing Linux glibc sysroot (Clang may have picked host CRT or libc files). Install a target sysroot and set `BLOOD_CC` to a wrapper named `clang` or `aarch64-unknown-linux-gnu-clang` (no `.sh` suffix) passing `--target=aarch64-unknown-linux-gnu --sysroot=<dir>` (and `-B<gcc-dir>` if needed) to Clang.\n",
+      "built": false
+    }
+  },
+  "macos-arm64": {
+    "zig": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+      "size_bytes": 240072
+    },
+    "nim": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+      "size_bytes": 149192
+    },
+    "go": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "Mach-O 64-bit arm64 executable, flags:<|DYLDLINK|PIE>",
+      "size_bytes": 1638306
+    },
+    "blood": {
+      "exit": 1,
+      "diagnostics": "error: native link failed for damas.main -> /tmp/damas-cross-gcs55fdf/blood-cross\nlink /tmp/damas-cross-gcs55fdf/blood-cross: exited 1\n/usr/bin/ld: unrecognised emulation mode: llvm\nSupported emulations: elf_x86_64 elf32_x86_64 elf_i386 elf_iamcu i386pep i386pe\nclang-19: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+      "built": false
+    }
+  },
+  "windows-amd64": {
+    "zig": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections",
+      "size_bytes": 565248
+    },
+    "nim": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections",
+      "size_bytes": 334336
+    },
+    "go": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "PE32+ executable for MS Windows 10.00 (console), x86-64, 8 sections",
+      "size_bytes": 1713664
+    },
+    "blood": {
+      "exit": 1,
+      "diagnostics": "error: native link failed for damas.main -> /tmp/damas-cross-gcs55fdf/blood-cross.exe\nlink /tmp/damas-cross-gcs55fdf/blood-cross.exe: exited 1\nlld-link: error: could not open 'kernel32.lib': No such file or directory\nlld-link: error: could not open 'synchronization.lib': No such file or directory\nlld-link: error: could not open 'bcrypt.lib': No such file or directory\nlld-link: error: could not open 'ws2_32.lib': No such file or directory\nlld-link: error: could not open 'legacy_stdio_definitions.lib': No such file or directory\nlld-link: error: could not open 'msvcrt.lib': No such file or directory\nlld-link: error: could not open 'ucrt.lib': No such file or directory\nlld-link: error: could not open 'vcruntime.lib': No such file or directory\nclang-19: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+      "built": false
+    }
+  }
+}

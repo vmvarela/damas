@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent
 def windows_env(env):
     # GitHub's Windows image includes Visual Studio, but its SDK/library
     # environment is initialized by vcvars64.bat and not by a normal shell.
-    vswhere = Path(env["ProgramFiles(x86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
+    vswhere = Path(env["PROGRAMFILES(X86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
     vs = subprocess.check_output([str(vswhere), "-latest", "-products", "*",
         "-requires", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
         "-property", "installationPath"], text=True).strip()

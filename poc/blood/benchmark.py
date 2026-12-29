@@ -118,6 +118,7 @@ def main():
         for lang in ("nim", "go", "blood"):
             shutil.copytree(ROOT / f"poc/{lang}", checkout / f"poc/{lang}",
                             ignore=shutil.ignore_patterns(".blood", "__pycache__", "results.json"))
+        subprocess.run(["git", "init", "-q", str(checkout)], check=True)
         bins = base / "bins"
         bins.mkdir()
         # Rotate order across rounds to mitigate host load and thermal drift.

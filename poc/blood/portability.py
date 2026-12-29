@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Attempt actual linked cross builds; success does not imply execution."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import tempfile
+
+from benchmark import ROOT, LANGUAGES
+
+TARGETS = {
+    # (Zig target, Nim OS, Go GOOS, CPU for Nim/Go, LLVM triple)
+    "linux-arm64": ("aarch64-linux-gnu", "linux", "linux", "arm64", "aarch64-unknown-linux-gnu"),
+    "macos-arm64": ("aarch64-macos", "macosx", "darwin", "arm64", "aarch64-apple-darwin"),
+    "windows-amd64": ("x86_64-windows-gnu", "windows", "windows", "amd64", "x86_64-pc-windows-msvc"),
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in LANGUAGES:
+        parser.add_argument("--" + name, default=name)
+    parser.add_argument("--output", type=Path, default=ROOT / "poc/blood/portability.json")
+    args = parser.parse_args()
+    tools = {name: shutil.which(getattr(args, name)) for name in LANGUAGES}
+    if not all(tools.values()):
+        parser.error(f"tools not found: {tools}")
+    results = {}
+    with tempfile.TemporaryDirectory(prefix="damas-cross-") as tmp:
+        base = Path(tmp)
+        env = os.environ.copy()
+        env.update(GOCACHE=str(base / "go-cache"), GOPATH=str(base / "gopath"),
+                   CGO_ENABLED="0", GOTOOLCHAIN="local", BLOOD_CPU="generic",
+                   BLOOD_DB=str(base / "blood-db"), XDG_CACHE_HOME=str(base / "xdg"),
+                   HOME=str(base / "home"), ZIG_GLOBAL_CACHE_DIR=str(base / "zig-cache"))
+        Path(env["HOME"]).mkdir()
+        for target, (zt, nos, gos, cpu, bt) in TARGETS.items():
+            results[target] = {}
+            wrapper = base / "cross-cc"
+            wrapper.write_text("#!/bin/sh\nexec " + shlex.quote(tools["zig"]) +
+                               " cc -target " + shlex.quote(zt) + ' "$@"\n')
+            wrapper.chmod(0o755)
+            for lang in LANGUAGES:
+                path = base / (lang + ("-cross.exe" if gos == "windows" else "-cross"))
+                path.unlink(missing_ok=True)
+                cwd = ROOT
+                child_env = env.copy()
+                if lang == "zig":
+                    cmd = [tools[lang], "build-exe", "-O", "ReleaseFast", "-fstrip",
+                           "-target", zt, f"-femit-bin={path}", "src/core/nim_compare.zig"]
+                    cmd += ["--cache-dir", str(base / "zig-local")]
+                elif lang == "nim":
+                    cmd = [tools[lang], "c", "-d:release", "--hints:off", f"--os:{nos}",
+                           f"--cpu:{cpu}", "--cc:clang", f"--clang.exe:{wrapper}",
+                           f"--clang.linkerexe:{wrapper}", f"--nimcache:{base / ('nim-' + target)}",
+                           f"--out:{path}", "poc/nim/src/compare.nim"]
+                elif lang == "go":
+                    cwd = ROOT / "poc/go"
+                    child_env.update(GOOS=gos, GOARCH=cpu)
+                    cmd = [tools[lang], "build", "-buildvcs=false", "-trimpath", "-ldflags=-s -w", "-o",
+                           str(path), "./cmd/compare"]
+                else:
+                    cwd = ROOT / "poc/blood"
+                    cmd = [tools[lang], "build", "--release", "--opt=3", "--target", bt, "-o", str(path)]
+                print(target, lang, flush=True)
+                try:
+                    p = subprocess.run(cmd, cwd=cwd, env=child_env, capture_output=True,
+                                       text=True, timeout=300)
+                    result = {"exit": p.returncode,
+                              "diagnostics": (p.stdout + p.stderr)[-3000:]}
+                    if p.returncode == 0 and path.is_file():
+                        result["artifact"] = subprocess.check_output(["file", "-b", path], text=True).strip()
+                        result["size_bytes"] = path.stat().st_size
+                    else:
+                        result["built"] = False
+                except subprocess.TimeoutExpired:
+                    result = {"built": False, "diagnostics": "300-second timeout"}
+                results[target][lang] = result
+                args.output.write_text(json.dumps(results, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

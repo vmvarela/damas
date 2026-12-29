@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Count nonblank/noncomment source, tests, comparator and configuration."""
+import importlib.util
+import json
+import sys
+sys.dont_write_bytecode = True
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location("prior_count", ROOT / "poc/go/linecount.py")
+prior = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(prior)
+SOURCES = {**prior.SOURCES, "blood": ["poc/blood/core.blood", "poc/blood/search.blood"]}
+TESTS = {
+    "zig": ["src/core/engine_tests.zig"],
+    "nim": ["poc/nim/tests/test_rules.nim", "poc/nim/tests/test_search.nim"],
+    "go": ["poc/go/core/core_test.go"],
+    "blood": ["poc/blood/core_tests.blood"],
+}
+CLI = {"zig": "src/core/nim_compare.zig", "nim": "poc/nim/src/compare.nim",
+       "go": "poc/go/cmd/compare/main.go", "blood": "poc/blood/main.blood"}
+CONFIG = {"zig": [], "nim": [], "go": ["poc/go/go.mod"],
+          "blood": ["poc/blood/package.blood", "poc/blood/blood-lint.json"]}
+
+
+def count(path, lang):
+    return prior.count_lines(ROOT / path, lang)
+
+
+def zig_embedded_tests(path):
+    count_tests = 0
+    depth = 0
+    for line in (ROOT / path).read_text().splitlines():
+        code = line.split("//", 1)[0].strip()
+        if depth or code.startswith("test "):
+            if code:
+                count_tests += 1
+            depth += code.count("{") - code.count("}")
+    return count_tests
+
+
+def main():
+    report = {}
+    for lang, files in SOURCES.items():
+        report[lang] = {
+            "core": sum(count(p, lang) for p in files),
+            "tests": sum(count(p, lang) for p in TESTS[lang]),
+            "comparator": count(CLI[lang], lang),
+            "config": sum(count(p, lang) for p in CONFIG[lang]),
+        }
+        if lang == "zig":
+            report[lang]["tests"] += sum(zig_embedded_tests(p) for p in files)
+    print(json.dumps(report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

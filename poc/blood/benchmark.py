@@ -63,7 +63,7 @@ def config(language, checkout, cache, out, tools):
                    f"--nimcache:{cache / 'nim'}", f"--out:{out}", ENTRY[language]]
         return command, checkout, env
     if language == "go":
-        command = [tools[language], "build", "-trimpath", "-ldflags=-s -w", "-o", str(out), "./cmd/compare"]
+        command = [tools[language], "build", "-buildvcs=false", "-trimpath", "-ldflags=-s -w", "-o", str(out), "./cmd/compare"]
         return command, checkout / "poc/go", env
     return [tools[language], "build", "--release", "--opt=3", "-o", str(out)], checkout / "poc/blood", env
 
@@ -129,6 +129,8 @@ def main():
                 print(f"clean {name} {trial+1}", flush=True)
                 clean = run(cmd, cwd, env)
                 report["languages"][name]["clean"].append(clean)
+                pristine = out.with_suffix(".pristine")
+                shutil.copy2(out, pristine)
                 path = checkout / ENTRY[name]
                 original = path.read_text()
                 old, new = EDIT[name]
@@ -142,9 +144,8 @@ def main():
                     report["languages"][name]["incremental"].append(incremental)
                 finally:
                     path.write_text(original)
-                # Restoring the original entrypoint keeps the measured artifact
-                # identical to the pristine comparator.
-                run(cmd, cwd, env)
+                # Benchmark the pristine release, not the temporary edit.
+                os.replace(pristine, out)
                 shutil.rmtree(cache)
                 report["languages"][name]["size_bytes"] = out.stat().st_size
                 report["languages"][name]["build_summary"] = {

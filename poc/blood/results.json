@@ -19,7 +19,8 @@
       "nim": "Nim Compiler Version 2.4.2 [Linux: amd64]\nCompiled at 2026-11-13\nCopyright (c) 2006-2026 by Andreas Rumpf\n\ngit hash: b27dcb4f70883978e984e427cc24b64eeb7c875f\nactive boot switches: -d:release",
       "go": "go version go1.27.5 linux/amd64",
       "blood": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)",
-      "rust": "cargo 1.101.0 (6b5fa4792 2026-12-16); rustc 1.101.0 (4fe83d837 2026-12-22)"
+      "rust": "cargo 1.101.0 (6b5fa4792 2026-12-16); rustc 1.101.0 (4fe83d837 2026-12-22)",
+      "odin": "/tmp/damas-tools/odin/odin-linux-amd64-nightly+2026-12-24/odin version dev-2026-12-nightly:0cb00f8"
     }
   },
   "rounds": 30,
@@ -29,128 +30,128 @@
     "zig": {
       "clean": [
         {
-          "seconds": 29.265323877000014,
+          "seconds": 42.19859465000002,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 36.67322801800003,
+          "seconds": 52.13692817100002,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 45.66075285200009,
+          "seconds": 31.878016359999947,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 16.451523339999994,
+          "seconds": 14.695942428000023,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 34.99221385499999,
+          "seconds": 15.778467663000015,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 25.422978023999917,
+          "seconds": 30.854670778000013,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 0.7840687130000106,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2632,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.6716813379999849,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2632,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.7702027240000007,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2632,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.24662379400001555,
+          "seconds": 0.23366550599996572,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 2628,
           "nodes": 107190
         },
         {
-          "seconds": 0.7860039660000666,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 2632,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.6591471130000173,
+          "seconds": 0.582484122999972,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 2628,
           "nodes": 107190
         },
         {
-          "seconds": 0.6636498259999826,
+          "seconds": 0.3423675210000283,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 2628,
           "nodes": 107190
         },
         {
-          "seconds": 0.9186797889999525,
+          "seconds": 0.6290072860000464,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.7747370770000543,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 2632,
           "nodes": 107190
         },
         {
-          "seconds": 0.6717289079999773,
+          "seconds": 0.5713446979999617,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 2564,
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.48986600400007774,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.37987201199996434,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.8997957039999847,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
           "nodes": 107190
         }
       ],
       "size_bytes": 284440,
       "build_summary": {
         "clean": {
-          "median": 36.67322801800003,
-          "min": 29.265323877000014,
-          "max": 45.66075285200009,
-          "mad": 7.407904141000017
+          "median": 42.19859465000002,
+          "min": 31.878016359999947,
+          "max": 52.13692817100002,
+          "mad": 9.938333521000004
         },
         "incremental": {
-          "median": 25.422978023999917,
-          "min": 16.451523339999994,
-          "max": 34.99221385499999,
-          "mad": 8.971454683999923
+          "median": 15.778467663000015,
+          "min": 14.695942428000023,
+          "max": 30.854670778000013,
+          "mad": 1.0825252349999914
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.6717289079999773,
-          "min": 0.24662379400001555,
-          "max": 0.9186797889999525,
-          "mad": 0.09847381600002336
+          "median": 0.5713446979999617,
+          "min": 0.23366550599996572,
+          "max": 0.8997957039999847,
+          "mad": 0.19147268599999734
         },
         "peak_rss_kib": {
           "median": 2632,
-          "min": 2564,
+          "min": 2628,
           "max": 2632,
           "mad": 0
         }
@@ -159,127 +160,127 @@
     "nim": {
       "clean": [
         {
-          "seconds": 7.145036103999985,
+          "seconds": 12.265807435999989,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 9.566965363999998,
+          "seconds": 14.266316797999991,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 9.531154593999986,
+          "seconds": 14.436287171000004,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 2.3188270580000108,
+          "seconds": 2.9143235029999914,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 4.454355958000008,
+          "seconds": 3.215425229999994,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 5.764964579000093,
+          "seconds": 3.848905737999985,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 1.2142559200000278,
+          "seconds": 1.5288637469999458,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10368,
           "nodes": 107190
         },
         {
-          "seconds": 0.8361191159999635,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10368,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.1698425560000487,
+          "seconds": 0.6072926209999423,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10496,
           "nodes": 107190
         },
         {
-          "seconds": 1.8216447549999657,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10368,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.371328564999999,
+          "seconds": 0.5286397689999376,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10496,
           "nodes": 107190
         },
         {
-          "seconds": 1.1508704479999778,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 10496,
-          "nodes": 107190
-        },
-        {
-          "seconds": 1.3079871379999304,
+          "seconds": 1.3300368760000083,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10368,
           "nodes": 107190
         },
         {
-          "seconds": 0.5777559320000591,
+          "seconds": 0.7335133110000243,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10496,
           "nodes": 107190
         },
         {
-          "seconds": 1.5482800490000272,
+          "seconds": 1.2475761150000153,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 10368,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.5405597210000224,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10368,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.5544440299998996,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10496,
+          "nodes": 107190
+        },
+        {
+          "seconds": 1.3508756640000001,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 10496,
           "nodes": 107190
         }
       ],
       "size_bytes": 97048,
       "build_summary": {
         "clean": {
-          "median": 9.531154593999986,
-          "min": 7.145036103999985,
-          "max": 9.566965363999998,
-          "mad": 0.03581077000001187
+          "median": 14.266316797999991,
+          "min": 12.265807435999989,
+          "max": 14.436287171000004,
+          "mad": 0.1699703730000124
         },
         "incremental": {
-          "median": 4.454355958000008,
-          "min": 2.3188270580000108,
-          "max": 5.764964579000093,
-          "mad": 1.3106086210000853
+          "median": 3.215425229999994,
+          "min": 2.9143235029999914,
+          "max": 3.848905737999985,
+          "mad": 0.3011017270000025
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 1.2142559200000278,
-          "min": 0.5777559320000591,
-          "max": 1.8216447549999657,
-          "mad": 0.1570726449999711
+          "median": 1.2475761150000153,
+          "min": 0.5286397689999376,
+          "max": 1.5405597210000224,
+          "mad": 0.29298360600000706
         },
         "peak_rss_kib": {
-          "median": 10368,
+          "median": 10496,
           "min": 10368,
           "max": 10496,
           "mad": 0
@@ -289,390 +290,520 @@
     "go": {
       "clean": [
         {
-          "seconds": 15.061770667000019,
+          "seconds": 20.196732005,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 24.43463431600003,
+          "seconds": 27.228688046000002,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 41.251462167,
+          "seconds": 25.592986625000094,
           "exit": 0,
           "output": ""
         }
       ],
       "incremental": [
         {
-          "seconds": 0.3857396899999799,
+          "seconds": 0.6582956369999806,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 0.5341474879999737,
+          "seconds": 0.7365901059999942,
           "exit": 0,
           "output": ""
         },
         {
-          "seconds": 1.3148085679999895,
+          "seconds": 0.9944696769999837,
           "exit": 0,
           "output": ""
         }
       ],
       "execute": [
         {
-          "seconds": 0.6810835320000024,
+          "seconds": 0.7228229620000093,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 11980,
+          "peak_rss_kib": 10824,
           "nodes": 107190
         },
         {
-          "seconds": 0.9628356979999353,
+          "seconds": 0.9714552990000129,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12296,
+          "peak_rss_kib": 13396,
           "nodes": 107190
         },
         {
-          "seconds": 0.8943722239999943,
+          "seconds": 1.0419100950000484,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12660,
+          "peak_rss_kib": 12288,
           "nodes": 107190
         },
         {
-          "seconds": 0.8541036210000357,
+          "seconds": 1.1272949550000249,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 10940,
+          "peak_rss_kib": 13488,
           "nodes": 107190
         },
         {
-          "seconds": 0.6496071709999569,
+          "seconds": 0.952185634999978,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12192,
+          "peak_rss_kib": 10992,
           "nodes": 107190
         },
         {
-          "seconds": 0.7920888319999904,
+          "seconds": 1.115430354999944,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 13352,
+          "peak_rss_kib": 12388,
           "nodes": 107190
         },
         {
-          "seconds": 0.6046169210000016,
+          "seconds": 0.7447772489999807,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 12216,
+          "peak_rss_kib": 12024,
           "nodes": 107190
         },
         {
-          "seconds": 0.6606689620000452,
+          "seconds": 0.7164681209999344,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 11868,
+          "peak_rss_kib": 12196,
           "nodes": 107190
         },
         {
-          "seconds": 0.7859549260000449,
+          "seconds": 0.841781375000096,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 10972,
+          "peak_rss_kib": 13276,
           "nodes": 107190
         }
       ],
       "size_bytes": 1568928,
       "build_summary": {
         "clean": {
-          "median": 24.43463431600003,
-          "min": 15.061770667000019,
-          "max": 41.251462167,
-          "mad": 9.37286364900001
+          "median": 25.592986625000094,
+          "min": 20.196732005,
+          "max": 27.228688046000002,
+          "mad": 1.635701420999908
         },
         "incremental": {
-          "median": 0.5341474879999737,
-          "min": 0.3857396899999799,
-          "max": 1.3148085679999895,
-          "mad": 0.14840779799999382
+          "median": 0.7365901059999942,
+          "min": 0.6582956369999806,
+          "max": 0.9944696769999837,
+          "mad": 0.07829446900001358
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.7859549260000449,
-          "min": 0.6046169210000016,
-          "max": 0.9628356979999353,
-          "mad": 0.10841729799994937
+          "median": 0.952185634999978,
+          "min": 0.7164681209999344,
+          "max": 1.1272949550000249,
+          "mad": 0.16324471999996604
         },
         "peak_rss_kib": {
-          "median": 12192,
-          "min": 10940,
-          "max": 13352,
-          "mad": 324
+          "median": 12288,
+          "min": 10824,
+          "max": 13488,
+          "mad": 988
         }
       }
     },
     "blood": {
       "clean": [
         {
-          "seconds": 8.895278807000011,
+          "seconds": 12.962772050000012,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         },
         {
-          "seconds": 16.016531918,
+          "seconds": 12.853762667000012,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         },
         {
-          "seconds": 17.673117648000016,
+          "seconds": 21.325752018000003,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         }
       ],
       "incremental": [
         {
-          "seconds": 3.474668560999987,
+          "seconds": 3.9602013410000154,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         },
         {
-          "seconds": 2.251629825000009,
+          "seconds": 4.815359204999993,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         },
         {
-          "seconds": 2.9966941820000557,
+          "seconds": 2.801235120000001,
           "exit": 0,
-          "output": "ok: built damas.main -> /tmp/damas-five-b7pqqwdw/bins/blood\n"
+          "output": "ok: built damas.main -> /tmp/damas-six-zn8ksvms/bins/blood\n"
         }
       ],
       "execute": [
         {
-          "seconds": 0.34141336800007593,
+          "seconds": 1.0301647530000082,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
           "nodes": 107190
         },
         {
-          "seconds": 0.8640699910000649,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5404,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.7495189659999824,
+          "seconds": 0.32044958000005863,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
           "nodes": 107190
         },
         {
-          "seconds": 0.6059287269999913,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5376,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.3187084149999464,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5412,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.31328194599996095,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 5412,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.33348085000000083,
+          "seconds": 0.36368545900006666,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5384,
           "nodes": 107190
         },
         {
-          "seconds": 0.3263780989999532,
+          "seconds": 0.5394965140000068,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5388,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.577256626999997,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
           "nodes": 107190
         },
         {
-          "seconds": 0.517347678999954,
+          "seconds": 0.81817713800001,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5392,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.28010153799993986,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 5412,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.607338880000043,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5396,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.48128205900002285,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5388,
           "nodes": 107190
         }
       ],
       "size_bytes": 165632,
       "build_summary": {
         "clean": {
-          "median": 16.016531918,
-          "min": 8.895278807000011,
-          "max": 17.673117648000016,
-          "mad": 1.6565857300000175
+          "median": 12.962772050000012,
+          "min": 12.853762667000012,
+          "max": 21.325752018000003,
+          "mad": 0.10900938300000007
         },
         "incremental": {
-          "median": 2.9966941820000557,
-          "min": 2.251629825000009,
-          "max": 3.474668560999987,
-          "mad": 0.47797437899993156
+          "median": 3.9602013410000154,
+          "min": 2.801235120000001,
+          "max": 4.815359204999993,
+          "mad": 0.8551578639999775
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.34141336800007593,
-          "min": 0.31328194599996095,
-          "max": 0.8640699910000649,
-          "mad": 0.02813142200011498
+          "median": 0.5394965140000068,
+          "min": 0.28010153799993986,
+          "max": 1.0301647530000082,
+          "mad": 0.1758110549999401
         },
         "peak_rss_kib": {
-          "median": 5412,
-          "min": 5376,
+          "median": 5396,
+          "min": 5384,
           "max": 5412,
-          "mad": 0
+          "mad": 12
         }
       }
     },
     "rust": {
       "clean": [
         {
-          "seconds": 3.3708307009999885,
+          "seconds": 2.572572933999993,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.23s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 2.48s\n"
         },
         {
-          "seconds": 3.85761598900001,
+          "seconds": 3.8664898580000227,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.82s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.78s\n"
         },
         {
-          "seconds": 4.185579061999988,
+          "seconds": 3.8959634469999855,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 4.14s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 3.85s\n"
         }
       ],
       "incremental": [
         {
-          "seconds": 0.7403487020000057,
+          "seconds": 0.8421011049999834,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.68s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.70s\n"
         },
         {
-          "seconds": 0.715298018999988,
+          "seconds": 0.39749340400004485,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.67s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.38s\n"
         },
         {
-          "seconds": 0.9367593530000704,
+          "seconds": 0.7323047610000231,
           "exit": 0,
-          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-five-b7pqqwdw/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.90s\n"
+          "output": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-six-zn8ksvms/checkout/poc/rust)\n    Finished `release` profile [optimized] target(s) in 0.69s\n"
         }
       ],
       "execute": [
         {
-          "seconds": 0.26772409600005176,
+          "seconds": 0.29055597700005364,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3124,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.5718835950000312,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2996,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.610701961000018,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2984,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.5606803059999947,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2976,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.22934135900004549,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3052,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.40720866900005603,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3152,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.5001297880000948,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 3116,
           "nodes": 107190
         },
         {
-          "seconds": 0.4352524450000601,
+          "seconds": 0.37935244400000556,
           "exit": 0,
           "output": "BENCH:107190\n",
-          "peak_rss_kib": 3108,
+          "peak_rss_kib": 3024,
           "nodes": 107190
         },
         {
-          "seconds": 0.34502601799999866,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3120,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.3891750039999806,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3100,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.4819286719999809,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3112,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.18920686000001297,
+          "seconds": 0.20593766599995433,
           "exit": 0,
           "output": "BENCH:107190\n",
           "peak_rss_kib": 3116,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.20532962000004318,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3156,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.18768102399997133,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3132,
-          "nodes": 107190
-        },
-        {
-          "seconds": 0.44187689599993973,
-          "exit": 0,
-          "output": "BENCH:107190\n",
-          "peak_rss_kib": 3020,
           "nodes": 107190
         }
       ],
       "size_bytes": 384008,
       "build_summary": {
         "clean": {
-          "median": 3.85761598900001,
-          "min": 3.3708307009999885,
-          "max": 4.185579061999988,
-          "mad": 0.32796307299997807
+          "median": 3.8664898580000227,
+          "min": 2.572572933999993,
+          "max": 3.8959634469999855,
+          "mad": 0.029473588999962885
         },
         "incremental": {
-          "median": 0.7403487020000057,
-          "min": 0.715298018999988,
-          "max": 0.9367593530000704,
-          "mad": 0.02505068300001767
+          "median": 0.7323047610000231,
+          "min": 0.39749340400004485,
+          "max": 0.8421011049999834,
+          "mad": 0.1097963439999603
         }
       },
       "execution_summary": {
         "seconds": {
-          "median": 0.34502601799999866,
-          "min": 0.18768102399997133,
-          "max": 0.4819286719999809,
-          "mad": 0.09685087799994108
+          "median": 0.40720866900005603,
+          "min": 0.20593766599995433,
+          "max": 0.610701961000018,
+          "mad": 0.1534716369999387
         },
         "peak_rss_kib": {
-          "median": 3116,
-          "min": 3020,
-          "max": 3156,
-          "mad": 8
+          "median": 3052,
+          "min": 2976,
+          "max": 3152,
+          "mad": 64
+        }
+      }
+    },
+    "odin": {
+      "clean": [
+        {
+          "seconds": 23.974166449999984,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 19.322435162999966,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 24.799593684,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "incremental": [
+        {
+          "seconds": 19.62655315500001,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 19.878144201000055,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 14.998469907000072,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "execute": [
+        {
+          "seconds": 0.2773613580000074,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3116,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.38578106400007073,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3008,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.16279049100000975,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3008,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3435468249999758,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3008,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.6171634149999363,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3004,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.22870321299990337,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3004,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3221551999999974,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2928,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.1709858259999919,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3004,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.4435078199999225,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 3008,
+          "nodes": 107190
+        }
+      ],
+      "size_bytes": 297672,
+      "build_summary": {
+        "clean": {
+          "median": 23.974166449999984,
+          "min": 19.322435162999966,
+          "max": 24.799593684,
+          "mad": 0.825427234000017
+        },
+        "incremental": {
+          "median": 19.62655315500001,
+          "min": 14.998469907000072,
+          "max": 19.878144201000055,
+          "mad": 0.2515910460000441
+        }
+      },
+      "execution_summary": {
+        "seconds": {
+          "median": 0.3221551999999974,
+          "min": 0.16279049100000975,
+          "max": 0.6171634149999363,
+          "mad": 0.09345198700009405
+        },
+        "peak_rss_kib": {
+          "median": 3008,
+          "min": 2928,
+          "max": 3116,
+          "mad": 4
         }
       }
     }
@@ -984,6 +1115,57 @@
         0,
         0
       ]
+    },
+    "odin": {
+      "opening-english": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "opening-spanish": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "forced-capture": [
+        9,
+        27,
+        2,
+        99999,
+        1
+      ],
+      "flying-king": [
+        18,
+        31,
+        1,
+        99997,
+        13
+      ],
+      "promotion": [
+        27,
+        30,
+        0,
+        99999,
+        2
+      ],
+      "stalemate": [
+        8,
+        17,
+        1,
+        0,
+        1
+      ],
+      "draw-clock": [
+        18,
+        21,
+        0,
+        0,
+        0
+      ]
     }
   },
   "source_lines": {
@@ -1019,7 +1201,13 @@
       "tests": 240,
       "comparator": 85,
       "config": 7
+    },
+    "odin": {
+      "core": 388,
+      "tests": 166,
+      "comparator": 75,
+      "config": 0
     }
   },
-  "measurement_note": "All five languages were rebuilt and timed together on a fresh Linux cloud VM of the same CPU model; no timing samples from the previous four-language run were mixed. The previous report remains available at commit 2a4325d03b863cfe94e68d1c9f93cafd9baa207e."
+  "measurement_note": "All six languages were rebuilt and timed together on a fresh Linux cloud VM of the same CPU model; no timing samples from the previous five-language run were mixed. The previous report remains available at commit 77c023b81c7f50a1a8613a85082dc43c450fe592."
 }

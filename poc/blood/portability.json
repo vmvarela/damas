@@ -29,6 +29,30 @@
       "artifact": "ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, stripped",
       "size_bytes": 376216,
       "linker": "Zig C cross-driver"
+    },
+    "odin": {
+      "exit": 0,
+      "built": true,
+      "direct_attempt": {
+        "exit": 1,
+        "diagnostics": "/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: Relocations in generic ELF (EM: 183)\n/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: Relocations in generic ELF (EM: 183)\n/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: Relocations in generic ELF (EM: 183)\n/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: Relocations in generic ELF (EM: 183)\n/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: Relocations in generic ELF (EM: 183)\n/usr/bin/ld: /tmp/odin-282241d2584cc396-0/odin-cross.o: error adding symbols: file in wrong format\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\n"
+      },
+      "object_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), not stripped",
+        "size_bytes": 379208
+      },
+      "diagnostics": "",
+      "zig_link_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped",
+        "size_bytes": 265024
+      },
+      "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped",
+      "size_bytes": 265024,
+      "linker": "Odin object + Zig C cross-driver"
     }
   },
   "macos-arm64": {
@@ -61,6 +85,30 @@
       "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
       "size_bytes": 394320,
       "linker": "Zig C cross-driver"
+    },
+    "odin": {
+      "exit": 0,
+      "built": true,
+      "direct_attempt": {
+        "exit": 0,
+        "diagnostics": "Linking for cross compilation for this platform is not yet supported (darwin arm64)\n"
+      },
+      "object_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>",
+        "size_bytes": 346688
+      },
+      "diagnostics": "",
+      "zig_link_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+        "size_bytes": 300520
+      },
+      "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+      "size_bytes": 300520,
+      "linker": "Odin object + Zig C cross-driver"
     }
   },
   "windows-amd64": {
@@ -98,6 +146,21 @@
         "diagnostics": "   Compiling damas-rust-poc v0.1.0 (/tmp/damas-blood/poc/rust)\nerror: linking with `/tmp/damas-cross-c0zu7w56/cross-cc` failed: exit status: 1\n  |\n  = note:  \"/tmp/damas-cross-c0zu7w56/cross-cc\" \"-fno-use-linker-plugin\" \"-Wl,--dynamicbase\" \"-Wl,--disable-auto-image-base\" \"-m64\" \"-Wl,--high-entropy-va\" \"/tmp/damas-cross-c0zu7w56/rust/x86_64-pc-windows-gnu/release/build/damas-rust-poc/4018845a1369826d/out/rustcK5OTuP/symbols.o\" \"<2 object files omitted>\" \"-Wl,-Bstatic\" \"/tmp/damas-cross-c0zu7w56/rust/x86_64-pc-windows-gnu/release/build/damas-rust-poc/a2a6b1fbde30d410/out/libdamas_rust_poc-a2a6b1fbde30d410.rlib\" \"<sysroot>/lib/rustlib/x86_64-pc-windows-gnu/lib/{libstd-*,libpanic_unwind-*,libobject-*,libmemchr-*,libaddr2line-*,libgimli-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libminiz_oxide-*,libadler2-*,libunwind-*,liblibc-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib\" \"-Wl,-Bdynamic\" \"-lkernel32\" \"-lkernel32\" \"-lntdll\" \"-luserenv\" \"-lws2_32\" \"-ldbghelp\" \"-lsynchronization\" \"-lgcc_eh\" \"-l:libpthread.a\" \"-lmsvcrt\" \"-lmingwex\" \"-lmingw32\" \"-lgcc\" \"-lmsvcrt\" \"-lmingwex\" \"-luser32\" \"-lkernel32\" \"-Wl,--nxcompat\" \"-o\" \"/tmp/damas-cross-c0zu7w56/rust/x86_64-pc-windows-gnu/release/build/damas-rust-poc/4018845a1369826d/out/damas_rust_poc.exe\" \"-Wl,--gc-sections\" \"-Wl,-O1\" \"-Wl,--strip-all\" \"-nodefaultlibs\"\n  = note: some arguments are omitted. use `--verbose` to show all linker arguments\n  = note: warning: auto-image-base options are unimplemented and ignored\n          warning: ignoring deprecated linker optimization setting \"1\"\n          error: unable to find dynamic system library \"synchronization\" using strategy no_fallback. searched paths: none\n          error: unable to find dynamic system library \"libpthread.a\" using strategy no_fallback. searched paths: none\n          error: unable to find dynamic system library \"msvcrt\" using strategy no_fallback. searched paths: none\n          error: unable to find dynamic system library \"msvcrt\" using strategy no_fallback. searched paths: none\n          \n\nerror: could not compile `damas-rust-poc` (bin \"damas-rust-poc\") due to 1 previous error\n",
         "built": false
       }
+    },
+    "odin": {
+      "exit": 1,
+      "built": false,
+      "direct_attempt": {
+        "exit": 1,
+        "diagnostics": "-windows-sdk-root:<path> must be used to target Windows\n"
+      },
+      "object_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "x86-64 COFF object file, not stripped, 51 sections, symbol offset=0x4f786, 509 symbols, 1st section name \".text\", 2nd section name \".data\"",
+        "size_bytes": 349212
+      },
+      "diagnostics": "-windows-sdk-root:<path> must be used to target Windows\n"
     }
   }
 }

@@ -1,0 +1,120 @@
+{
+  "samples": {
+    "direct": [
+      {
+        "cold": {
+          "seconds": 16.677972960000147,
+          "status": 0,
+          "output": ""
+        },
+        "unchanged": {
+          "seconds": 7.88509286600015,
+          "status": 0,
+          "output": ""
+        },
+        "edit": {
+          "seconds": 8.498446703000127,
+          "status": 0,
+          "output": ""
+        },
+        "unchanged_after_edit": {
+          "seconds": 10.262308484999949,
+          "status": 0,
+          "output": ""
+        }
+      }
+    ],
+    "whole_cache": [
+      {
+        "cold": {
+          "seconds": 14.87789696499999,
+          "status": 0,
+          "cache_hit": false
+        },
+        "unchanged": {
+          "seconds": 0.029181970000081492,
+          "status": 0,
+          "cache_hit": true
+        },
+        "edit": {
+          "seconds": 8.453824141000041,
+          "status": 0,
+          "cache_hit": false
+        },
+        "unchanged_after_edit": {
+          "seconds": 0.00947870499999226,
+          "status": 0,
+          "cache_hit": true
+        }
+      },
+      {
+        "cold": {
+          "seconds": 14.59868256499999,
+          "status": 0,
+          "cache_hit": false
+        },
+        "unchanged": {
+          "seconds": 0.012212126000122225,
+          "status": 0,
+          "cache_hit": true
+        },
+        "edit": {
+          "seconds": 8.469042370000125,
+          "status": 0,
+          "cache_hit": false
+        },
+        "unchanged_after_edit": {
+          "seconds": 0.009841914999924484,
+          "status": 0,
+          "cache_hit": true
+        }
+      }
+    ]
+  },
+  "summary": {
+    "direct": {
+      "cold": {
+        "median": 16.677972960000147,
+        "min": 16.677972960000147,
+        "max": 16.677972960000147
+      },
+      "unchanged": {
+        "median": 7.88509286600015,
+        "min": 7.88509286600015,
+        "max": 7.88509286600015
+      },
+      "edit": {
+        "median": 8.498446703000127,
+        "min": 8.498446703000127,
+        "max": 8.498446703000127
+      },
+      "unchanged_after_edit": {
+        "median": 10.262308484999949,
+        "min": 10.262308484999949,
+        "max": 10.262308484999949
+      }
+    },
+    "whole_cache": {
+      "cold": {
+        "median": 14.73828976499999,
+        "min": 14.59868256499999,
+        "max": 14.87789696499999
+      },
+      "unchanged": {
+        "median": 0.02069704800010186,
+        "min": 0.012212126000122225,
+        "max": 0.029181970000081492
+      },
+      "edit": {
+        "median": 8.461433255500083,
+        "min": 8.453824141000041,
+        "max": 8.469042370000125
+      },
+      "unchanged_after_edit": {
+        "median": 0.009660309999958372,
+        "min": 0.00947870499999226,
+        "max": 0.009841914999924484
+      }
+    }
+  }
+}

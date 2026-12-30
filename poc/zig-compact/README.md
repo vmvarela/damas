@@ -138,6 +138,10 @@ cross-linker/driver, does not compile D source. After-edit rebuild times are
 real changed-source builds (not no-op cache hits); D's compiler rebuilds the
 module set directly. Code size alone does not predict total compilation time.
 
+## Compiler follow-up
+
+[Zig 0.17.1 time-report study](compiler/README.md): 21 independent compiler-server sessions, 63 instrumented updates, backend and artifact-cache comparisons, and a comment-only LLVM re-emission reproduction. This experiment is separate from the historical engine measurements above.
+
 ## Recommendation
 
 This isolates the effect of simplifying design: the same language performs a

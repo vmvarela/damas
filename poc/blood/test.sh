@@ -13,4 +13,4 @@ nim c -d:release --hints:off "--nimcache:$work/nim-search" "--out:$work/nim-sear
 odin check poc/odin -vet
 odin test poc/odin -o:speed -vet "-out:$work/odin-tests"
 
-(cd poc/d && ldc2 -unittest -O3 -boundscheck=on "-of:$work/d-tests" rules.d search.d main.d core_test.d && "$work/d-tests")
+(cd poc/d && ldc2 -unittest -O3 -boundscheck=on "-of=$work/d-tests" rules.d search.d main.d core_test.d && "$work/d-tests")

@@ -53,6 +53,19 @@
       "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped",
       "size_bytes": 265024,
       "linker": "Odin object + Zig C cross-driver"
+    },
+    "d": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.0.0, with debug_info, not stripped",
+      "size_bytes": 2449768,
+      "linker": "LDC target runtime + Zig C cross-driver",
+      "previous_attempt": {
+        "exit": 1,
+        "diagnostics": "ld.lld: error: undefined symbol: _Unwind_Resume\n>>> referenced by core.d\n>>>               core.o:(_D3std6logger4core16StdForwardLogger11writeLogMsgMFNeKSQCbQCaQBw6Logger8LogEntryZv) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libphobos2-ldc.a\n>>> referenced by core.d\n>>>               core.o:(_D3std6logger4core__T18systimeToISOStringTSQBp5stdio4File17LockingTextWriterZQCeFNfQBpKxSQDj8datetime7systime7SysTimeZv) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libphobos2-ldc.a\n>>> referenced by curl.d\n>>>               curl.o:(_D4core8lifetime__T7emplaceTS3std11concurrency__T4ListTSQBbQBa7MessageZQw4NodeTQyZQClFPQChKQBkZQj) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libphobos2-ldc.a\n>>> referenced 115 more times\n\nld.lld: error: undefined symbol: _Unwind_DeleteException\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_enter_catch) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_RaiseException\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_throw_exception) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_GetLanguageSpecificData\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_GetRegionStart\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_GetIPInfo\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_SetGR\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\n\nld.lld: error: undefined symbol: _Unwind_SetIP\n>>> referenced by dwarfeh.d\n>>>               dwarfeh.o:(_d_eh_personality_common) in archive /tmp/damas-tools/cross/ldc2-1.43.0-linux-aarch64/lib/libdruntime-ldc.a\nError: /tmp/damas-cross-wi6sftvc/cross-cc failed with status: 1\n",
+        "built": false,
+        "linker": "LDC target runtime + Zig C cross-driver"
+      }
     }
   },
   "macos-arm64": {
@@ -109,6 +122,41 @@
       "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
       "size_bytes": 300520,
       "linker": "Odin object + Zig C cross-driver"
+    },
+    "d": {
+      "exit": 0,
+      "diagnostics": "error: unable to find dynamic system library \"objc\" using strategy paths_first. searched paths:\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.tbd\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.dylib\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.so\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.a\nError: /tmp/damas-cross-0ez2clbp/d-cross-cc failed with status: 1\n",
+      "built": true,
+      "linker": "LDC object + target runtime + Zig C cross-driver",
+      "previous_attempt": {
+        "exit": 1,
+        "diagnostics": "error: unable to find dynamic system library \"objc\" using strategy paths_first. searched paths:\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.tbd\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.dylib\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.so\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.a\nError: /tmp/damas-cross-omh3_crj/d-cross-cc failed with status: 1\n",
+        "built": false,
+        "linker": "LDC target runtime + Zig C cross-driver",
+        "previous_attempt": {
+          "exit": 1,
+          "diagnostics": "error: unable to parse target query 'aarch64-apple-darwin': UnknownOperatingSystem\nError: /tmp/damas-cross-wi6sftvc/cross-cc failed with status: 1\n",
+          "built": false,
+          "linker": "LDC target runtime + Zig C cross-driver"
+        }
+      },
+      "ldc_driver_attempt": {
+        "exit": 1,
+        "diagnostics": "error: unable to find dynamic system library \"objc\" using strategy paths_first. searched paths:\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.tbd\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.dylib\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.so\n  /tmp/damas-tools/ldc2-1.43.0-linux-x86_64/bin/../lib/libobjc.a\nError: /tmp/damas-cross-0ez2clbp/d-cross-cc failed with status: 1\n",
+        "built": false,
+        "linker": "LDC target runtime + Zig C cross-driver"
+      },
+      "object_attempt": {
+        "exit": 0,
+        "diagnostics": "",
+        "artifact": "Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>"
+      },
+      "zig_link_attempt": {
+        "exit": 0,
+        "diagnostics": ""
+      },
+      "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|WEAK_DEFINES|BINDS_TO_WEAK|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+      "size_bytes": 5765640
     }
   },
   "windows-amd64": {
@@ -161,6 +209,13 @@
         "size_bytes": 349212
       },
       "diagnostics": "-windows-sdk-root:<path> must be used to target Windows\n"
+    },
+    "d": {
+      "exit": 0,
+      "diagnostics": "",
+      "artifact": "PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections",
+      "size_bytes": 649728,
+      "linker": "LDC Windows add-on"
     }
   }
 }

@@ -60,10 +60,12 @@ def odin_cross(tools, path, target, zt, cwd, env):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in LANGUAGES:
-        parser.add_argument("--" + name, default="cargo" if name == "rust" else name)
+        parser.add_argument("--" + name, default={"rust": "cargo", "d": "ldc2"}.get(name, name))
     parser.add_argument("--only", choices=LANGUAGES, help="update one language, retaining any existing results")
     parser.add_argument("--target", choices=TARGETS, help="update one target")
     parser.add_argument("--rust-windows-linker", help="optional MinGW-w64 compiler for Rust Windows GNU")
+    parser.add_argument("--d-linux-lib-dir", type=Path, help="directory containing matching AArch64 Linux LDC static runtime libraries")
+    parser.add_argument("--d-macos-lib-dir", type=Path, help="directory containing matching AArch64 macOS LDC static runtime libraries")
     parser.add_argument("--output", type=Path, default=ROOT / "poc/blood/portability.json")
     args = parser.parse_args()
     tools = {name: shutil.which(getattr(args, name)) for name in LANGUAGES}
@@ -124,6 +126,29 @@ def main():
                     results[target][lang] = odin_cross(tools, path, target, zt, ROOT / "poc/odin", child_env)
                     args.output.write_text(json.dumps(results, indent=2) + "\n")
                     continue
+                elif lang == "d":
+                    cwd = ROOT / "poc/d"
+                    cmd = [tools[lang], "-O3", "-release", "-boundscheck=on", f"-mtriple={bt}",
+                           f"-of={path}", "rules.d", "search.d", "main.d"]
+                    if gos != "windows":
+                        libs = args.d_linux_lib_dir if gos == "linux" else args.d_macos_lib_dir
+                        # LDC inserts its LLVM target spelling on Darwin; Zig
+                        # expects its own spelling (aarch64-macos).
+                        d_wrapper = base / "d-cross-cc"
+                        d_wrapper.write_text("#!/usr/bin/env python3\n"
+                            "import os, sys\n"
+                            "args = iter(sys.argv[1:]); clean = []\n"
+                            "for arg in args:\n"
+                            "    if arg in ('-target', '--target'): next(args)\n"
+                            "    elif not arg.startswith(('-target=', '--target=')): clean.append(arg)\n"
+                            f"os.execv({tools['zig']!r}, [{tools['zig']!r}, 'cc', '-target', {zt!r}, *clean])\n")
+                        d_wrapper.chmod(0o755)
+                        cmd += [f"-gcc={d_wrapper}"]
+                        if libs:
+                            cmd += ["-defaultlib=", str(libs.resolve() / "libphobos2-ldc.a"),
+                                    str(libs.resolve() / "libdruntime-ldc.a")]
+                        if gos == "linux":
+                            cmd += ["-L-lunwind"]
                 else:
                     cwd = ROOT / "poc/blood"
                     cmd = [tools[lang], "build", "--release", "--opt=3", "--target", bt, "-o", str(path)]
@@ -144,6 +169,43 @@ def main():
                         result["built"] = False
                 except subprocess.TimeoutExpired:
                     result = {"built": False, "diagnostics": "300-second timeout"}
+                if lang == "d":
+                    result["linker"] = "LDC Windows add-on" if gos == "windows" else "LDC target runtime + Zig C cross-driver"
+                    previous = results[target].get("d")
+                    if previous and previous.get("exit") != 0:
+                        result["previous_attempt"] = previous
+                    # The LDC Darwin driver adds -lobjc even though this
+                    # program has no Objective-C references. On a host without
+                    # that SDK stub, try an ordinary strict link of its object
+                    # with the real matching archives; no unresolved-symbol
+                    # or fake-library workaround is allowed.
+                    if gos == "darwin" and result.get("exit") != 0 and args.d_macos_lib_dir:
+                        obj = path.with_suffix(".o")
+                        obj.unlink(missing_ok=True)
+                        build_obj = [tools[lang], "-c", "-O3", "-release", "-boundscheck=on",
+                                     f"-mtriple={bt}", f"-of={obj}", "rules.d", "search.d", "main.d"]
+                        libs = args.d_macos_lib_dir.resolve()
+                        direct = result
+                        generated = subprocess.run(build_obj, cwd=cwd, env=child_env,
+                                                   capture_output=True, text=True, timeout=300)
+                        result = {**direct, "ldc_driver_attempt": {k: v for k, v in direct.items() if k != "previous_attempt"},
+                                  "object_attempt": {"exit": generated.returncode,
+                                      "diagnostics": (generated.stdout + generated.stderr)[-3000:]}}
+                        if generated.returncode == 0 and obj.is_file():
+                            result["object_attempt"]["artifact"] = subprocess.check_output(["file", "-b", obj], text=True).strip()
+                            path.unlink(missing_ok=True)
+                            link = [tools["zig"], "cc", "-target", zt, str(obj),
+                                    str(libs / "libphobos2-ldc.a"), str(libs / "libdruntime-ldc.a"),
+                                    "-lc", "-lm", "-o", str(path)]
+                            linked = subprocess.run(link, cwd=cwd, env=child_env,
+                                                    capture_output=True, text=True, timeout=300)
+                            result["zig_link_attempt"] = {"exit": linked.returncode,
+                                "diagnostics": (linked.stdout + linked.stderr)[-3000:]}
+                            if linked.returncode == 0 and path.is_file():
+                                artifact = subprocess.check_output(["file", "-b", path], text=True).strip()
+                                result.update(exit=0, built=True, artifact=artifact,
+                                              size_bytes=path.stat().st_size,
+                                              linker="LDC object + target runtime + Zig C cross-driver")
                 if lang == "rust":
                     result["linker"] = "MinGW-w64" if gos == "windows" and args.rust_windows_linker else "Zig C cross-driver"
                     if gos == "windows" and args.rust_windows_linker and lang in results[target]:

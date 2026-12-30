@@ -108,3 +108,10 @@ zig build test       # unit + integration tests
 zig build web        # WASM bundle → zig-out/web/
 zig build -Dversion=0.1.0   # stamp the version
 ```
+
+Development defaults to Debug with Zig's automatic backend selection (native
+where supported). Optimized native builds and the WASM bundle explicitly use
+LLVM, keeping the existing release modes and target matrix. On supported
+Linux x86-64 setups, try `zig build -Doptimize=Debug -fincremental --watch`
+for fast edits; use an ordinary Debug build on platforms without incremental
+support, including macOS/ARM64.

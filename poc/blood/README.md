@@ -1,6 +1,6 @@
 # Fixed-depth engine POCs: Blood, Rust, Odin and D
 
-Four additive experiments against the existing Zig, Nim and Go POCs, not a production port. Base: `poc/go-core-port` at `4dfb2297b3fb5ff40c235afb39b486f886c9ee60`; the previous implementations are unmodified. The comparison uses the Zig engine in that branch rather than an unrelated newer master revision.
+Four additive experiments against the existing Zig, Nim and Go POCs, not a production port. Base: `poc/go-core-port` at `4dfb2297b3fb5ff40c235afb39b486f886c9ee60`; the previous implementations are unmodified. The comparison uses the Zig engine in that branch rather than an unrelated newer master revision. A [separate compact Zig follow-up](../zig-compact/README.md) measures design simplification against the original Zig and D on a fresh same-host baseline; the seven-language measurements below are unchanged.
 
 ## Scope and implementation
 

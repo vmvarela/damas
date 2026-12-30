@@ -1,0 +1,20 @@
+{
+  "aarch64-linux-gnu": {
+    "exit": 0,
+    "diagnostics": "",
+    "artifact": "ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, stripped",
+    "size_bytes": 232312
+  },
+  "aarch64-macos": {
+    "exit": 0,
+    "diagnostics": "",
+    "artifact": "Mach-O 64-bit arm64 executable, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS|PIE|HAS_TLV_DESCRIPTORS>",
+    "size_bytes": 223656
+  },
+  "x86_64-windows-gnu": {
+    "exit": 0,
+    "diagnostics": "",
+    "artifact": "PE32+ executable for MS Windows 6.00 (console), x86-64, 7 sections",
+    "size_bytes": 532992
+  }
+}

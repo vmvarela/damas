@@ -1,0 +1,625 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "logical_cpus": 9,
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "versions": {
+      "zig": "0.17.0",
+      "compact": "0.17.0",
+      "d": "LDC - the LLVM D compiler (1.43.0):\n  based on DMD v2.113.0 and LLVM 22.1.8\n  built with LDC - the LLVM D compiler (1.43.0)\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: icelake-server\n  https://dlang.org - https://wiki.dlang.org/LDC"
+    }
+  },
+  "rounds": 30,
+  "trials": 9,
+  "build_trials": 3,
+  "languages": {
+    "zig": {
+      "clean": [
+        {
+          "seconds": 18.48875454099999,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 13.728715396999974,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 14.810254482999994,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "incremental": [
+        {
+          "seconds": 11.388252416,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 8.901161606000016,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 6.712008440000034,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "execute": [
+        {
+          "seconds": 0.3177930299999616,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.16600238700004866,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.1358087329999762,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.13084366900000077,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.21058648500002164,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.157328495999991,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.1285746050000398,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.19833831500000088,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.19498963500006994,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2632,
+          "nodes": 107190
+        }
+      ],
+      "size_bytes": 284440,
+      "build_summary": {
+        "clean": {
+          "median": 14.810254482999994,
+          "min": 13.728715396999974,
+          "max": 18.48875454099999,
+          "mad": 1.0815390860000207
+        },
+        "incremental": {
+          "median": 8.901161606000016,
+          "min": 6.712008440000034,
+          "max": 11.388252416,
+          "mad": 2.1891531659999828
+        }
+      },
+      "execution_summary": {
+        "seconds": {
+          "median": 0.16600238700004866,
+          "min": 0.1285746050000398,
+          "max": 0.3177930299999616,
+          "mad": 0.03233592799995222
+        },
+        "peak_rss_kib": {
+          "median": 2632,
+          "min": 2628,
+          "max": 2632,
+          "mad": 0
+        }
+      }
+    },
+    "compact": {
+      "clean": [
+        {
+          "seconds": 14.015951824000012,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 10.206867719000002,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 13.030899387000034,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "incremental": [
+        {
+          "seconds": 8.631687069999998,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 5.60449703300003,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 6.000599206000061,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "execute": [
+        {
+          "seconds": 0.23066140699995685,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2624,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.12909791799995674,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.12294851900003323,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2624,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.12832154099999116,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2624,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.277626926000039,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.11467979300005027,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.12005003100000522,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.11599082400005045,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2624,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.12292704399999366,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 2628,
+          "nodes": 107190
+        }
+      ],
+      "size_bytes": 254328,
+      "build_summary": {
+        "clean": {
+          "median": 13.030899387000034,
+          "min": 10.206867719000002,
+          "max": 14.015951824000012,
+          "mad": 0.9850524369999789
+        },
+        "incremental": {
+          "median": 6.000599206000061,
+          "min": 5.60449703300003,
+          "max": 8.631687069999998,
+          "mad": 0.39610217300003114
+        }
+      },
+      "execution_summary": {
+        "seconds": {
+          "median": 0.12294851900003323,
+          "min": 0.11467979300005027,
+          "max": 0.277626926000039,
+          "mad": 0.0061493989999235055
+        },
+        "peak_rss_kib": {
+          "median": 2628,
+          "min": 2624,
+          "max": 2628,
+          "mad": 0
+        }
+      }
+    },
+    "d": {
+      "clean": [
+        {
+          "seconds": 3.201900053999964,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 2.7427970170000435,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 2.760496838999984,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "incremental": [
+        {
+          "seconds": 2.8949320539999803,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 2.978447071000005,
+          "exit": 0,
+          "output": ""
+        },
+        {
+          "seconds": 3.813532792999979,
+          "exit": 0,
+          "output": ""
+        }
+      ],
+      "execute": [
+        {
+          "seconds": 0.20566727000004903,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5904,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.1921868119999317,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5884,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.17987292200007232,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5896,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.22572255699992638,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5896,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.3080169880000767,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5732,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.17997714199998427,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5900,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.17951732100004847,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5816,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.1840422220000164,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5752,
+          "nodes": 107190
+        },
+        {
+          "seconds": 0.2642844660000492,
+          "exit": 0,
+          "output": "BENCH:107190\n",
+          "peak_rss_kib": 5900,
+          "nodes": 107190
+        }
+      ],
+      "size_bytes": 980520,
+      "build_summary": {
+        "clean": {
+          "median": 2.760496838999984,
+          "min": 2.7427970170000435,
+          "max": 3.201900053999964,
+          "mad": 0.017699821999940468
+        },
+        "incremental": {
+          "median": 2.978447071000005,
+          "min": 2.8949320539999803,
+          "max": 3.813532792999979,
+          "mad": 0.08351501700002473
+        }
+      },
+      "execution_summary": {
+        "seconds": {
+          "median": 0.1921868119999317,
+          "min": 0.17951732100004847,
+          "max": 0.3080169880000767,
+          "mad": 0.012669490999883237
+        },
+        "peak_rss_kib": {
+          "median": 5896,
+          "min": 5732,
+          "max": 5904,
+          "mad": 8
+        }
+      }
+    }
+  },
+  "execution_memory_method": "GNU time maximum resident set size (KiB)",
+  "golden": {
+    "opening-english": [
+      10,
+      13,
+      0,
+      31,
+      134
+    ],
+    "opening-spanish": [
+      10,
+      13,
+      0,
+      31,
+      134
+    ],
+    "forced-capture": [
+      9,
+      27,
+      2,
+      99999,
+      1
+    ],
+    "flying-king": [
+      18,
+      31,
+      1,
+      99997,
+      13
+    ],
+    "promotion": [
+      27,
+      30,
+      0,
+      99999,
+      2
+    ],
+    "stalemate": [
+      8,
+      17,
+      1,
+      0,
+      1
+    ],
+    "draw-clock": [
+      18,
+      21,
+      0,
+      0,
+      0
+    ]
+  },
+  "golden_by_language": {
+    "zig": {
+      "opening-english": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "opening-spanish": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "forced-capture": [
+        9,
+        27,
+        2,
+        99999,
+        1
+      ],
+      "flying-king": [
+        18,
+        31,
+        1,
+        99997,
+        13
+      ],
+      "promotion": [
+        27,
+        30,
+        0,
+        99999,
+        2
+      ],
+      "stalemate": [
+        8,
+        17,
+        1,
+        0,
+        1
+      ],
+      "draw-clock": [
+        18,
+        21,
+        0,
+        0,
+        0
+      ]
+    },
+    "compact": {
+      "opening-english": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "opening-spanish": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "forced-capture": [
+        9,
+        27,
+        2,
+        99999,
+        1
+      ],
+      "flying-king": [
+        18,
+        31,
+        1,
+        99997,
+        13
+      ],
+      "promotion": [
+        27,
+        30,
+        0,
+        99999,
+        2
+      ],
+      "stalemate": [
+        8,
+        17,
+        1,
+        0,
+        1
+      ],
+      "draw-clock": [
+        18,
+        21,
+        0,
+        0,
+        0
+      ]
+    },
+    "d": {
+      "opening-english": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "opening-spanish": [
+        10,
+        13,
+        0,
+        31,
+        134
+      ],
+      "forced-capture": [
+        9,
+        27,
+        2,
+        99999,
+        1
+      ],
+      "flying-king": [
+        18,
+        31,
+        1,
+        99997,
+        13
+      ],
+      "promotion": [
+        27,
+        30,
+        0,
+        99999,
+        2
+      ],
+      "stalemate": [
+        8,
+        17,
+        1,
+        0,
+        1
+      ],
+      "draw-clock": [
+        18,
+        21,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

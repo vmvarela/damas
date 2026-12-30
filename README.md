@@ -108,3 +108,9 @@ zig build test       # unit + integration tests
 zig build web        # WASM bundle → zig-out/web/
 zig build -Dversion=0.1.0   # stamp the version
 ```
+
+Development defaults to Debug with Zig's automatic backend selection (native
+where supported). Optimized native builds and the WASM bundle explicitly use
+LLVM, keeping the existing release modes and target matrix. Use ordinary
+Debug builds: on Zig 0.17.0, native incremental watch can recompile
+successfully while leaving `zig-out/bin/damas` stale.

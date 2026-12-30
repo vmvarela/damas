@@ -4,6 +4,7 @@ const builtin = @import("builtin");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+    const use_llvm: ?bool = if (optimize == .debug) null else true;
 
     // Version: release CI injects from git tag with -Dversion=X.Y.Z; the
     // exe prints it via `damas --version`.
@@ -23,6 +24,7 @@ pub fn build(b: *std.Build) void {
     // @embedFile of apps/web/* resolves within the package path — see
     // src/runtime/web_assets.zig for why a src/-rooted module can't do that.
     const damas = b.addExecutable(.{
+        .use_llvm = use_llvm,
         .name = "damas",
         .root_module = b.createModule(.{
             .root_source_file = b.path("damas_root.zig"),
@@ -52,6 +54,7 @@ pub fn build(b: *std.Build) void {
     };
     const web_step = b.step("web", "Build the WASM module and copy web assets");
     const wasm = b.addExecutable(.{
+        .use_llvm = true,
         .name = "damas",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/wasm_api.zig"),
@@ -89,6 +92,7 @@ pub fn build(b: *std.Build) void {
 
     // Core Zig tests (engine + game).
     const core_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/core/engine_tests.zig"),
             .target = target,
@@ -101,6 +105,7 @@ pub fn build(b: *std.Build) void {
     // Module root at src/ so llm/ and utils/ imports resolve within the
     // module path.
     const llm_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/llm_tests.zig"),
             .target = target,
@@ -112,6 +117,7 @@ pub fn build(b: *std.Build) void {
     // WebSocket runtime tests (SPEC §5 protocol dispatch) — no sockets;
     // handleMessage is exercised directly with a fake LLM provider.
     const ws_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/ws_tests.zig"),
             .target = target,
@@ -125,6 +131,7 @@ pub fn build(b: *std.Build) void {
     // apps/web/* (through web_assets.zig) escapes a src/-rooted module — see
     // damas_root.zig for the same constraint.
     const server_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("server_tests_root.zig"),
             .target = target,
@@ -136,6 +143,7 @@ pub fn build(b: *std.Build) void {
     // WASM ABI tests (src/wasm_api.zig): the round-trip test runs natively;
     // the wasm32 branch of timer.zig (dz_now_ms) is never referenced here.
     const wasm_api_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/wasm_api.zig"),
             .target = target,
@@ -148,6 +156,7 @@ pub fn build(b: *std.Build) void {
     // imports resolve; tui.zig imports vaxis, so the test module needs the
     // same import wiring as the exe.
     const tui_tests = b.addTest(.{
+        .use_llvm = use_llvm,
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/tui_tests.zig"),
             .target = target,

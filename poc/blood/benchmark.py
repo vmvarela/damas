@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Six-language fixed-depth POC, Linux host (Python standard library only)."""
+"""Seven-language fixed-depth POC, Linux host (Python standard library only)."""
 import argparse
 import json
 import os
@@ -13,7 +13,7 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-LANGUAGES = ("zig", "nim", "go", "blood", "rust", "odin")
+LANGUAGES = ("zig", "nim", "go", "blood", "rust", "odin", "d")
 ENTRY = {
     "zig": "src/core/nim_compare.zig",
     "nim": "poc/nim/src/compare.nim",
@@ -21,6 +21,7 @@ ENTRY = {
     "blood": "poc/blood/main.blood",
     "rust": "poc/rust/src/main.rs",
     "odin": "poc/odin/main.odin",
+    "d": "poc/d/main.d",
 }
 EDIT = {
     "zig": ('orelse "30"', 'orelse "31"'),
@@ -29,6 +30,7 @@ EDIT = {
     "blood": ("else { 30 }", "else { 31 }"),
     "rust": ("None => 30,", "None => 31,"),
     "odin": ("rounds := 30", "rounds := 31"),
+    "d": ("rounds = 30", "rounds = 31"),
 }
 FIXTURE = re.compile(r"^([^:\n]+):(\d+):(\d+):(\d+):(-?\d+):(\d+)$", re.M)
 
@@ -77,6 +79,9 @@ def config(language, checkout, cache, out, tools):
     if language == "odin":
         return [tools[language], "build", ".", "-o:speed", "-microarch:x86-64",
                 "-extra-linker-flags:-s", f"-out:{out}"], checkout / "poc/odin", env
+    if language == "d":
+        return [tools[language], "-O3", "-release", "-boundscheck=on", "-mcpu=x86-64",
+                "-L=-s", f"-of={out}", "rules.d", "search.d", "main.d"], checkout / "poc/d", env
     return [tools[language], "build", "--release", "--opt=3", "-o", str(out)], checkout / "poc/blood", env
 
 
@@ -109,7 +114,7 @@ def main():
     parser.add_argument("--time", default="time", help="GNU time executable")
     parser.add_argument("--reuse-build-report", type=Path, help="repeat execution only; keep completed compilation samples")
     for name in LANGUAGES:
-        parser.add_argument("--" + name, default="cargo" if name == "rust" else name)
+        parser.add_argument("--" + name, default={"rust": "cargo", "d": "ldc2"}.get(name, name))
     args = parser.parse_args()
     if min(args.rounds, args.trials, args.build_trials) < 1:
         parser.error("positive rounds and trial counts required")
@@ -121,6 +126,7 @@ def main():
         parser.error("GNU time is required for executable-only peak RSS")
     versions = {name: run([exe, "version" if name in ("zig", "go", "odin") else "--version"],
                           ROOT, os.environ)["output"].strip() for name, exe in tools.items()}
+    versions["d"] = versions["d"].split("\n\n", 1)[0]
     versions["rust"] += "; " + run([str(Path(tools["rust"]).with_name("rustc")), "--version"], ROOT, os.environ)["output"].strip()
     cpu = Path("/proc/cpuinfo").read_text().split("model name", 1)[-1].splitlines()[0].split(":")[-1].strip()
     report = {"environment": {"platform": platform.platform(), "cpu": cpu,
@@ -150,11 +156,11 @@ def main():
     def save():
         args.output.write_text(json.dumps(report, indent=2) + "\n")
 
-    with tempfile.TemporaryDirectory(prefix="damas-six-", dir=args.temp_dir) as tmp:
+    with tempfile.TemporaryDirectory(prefix="damas-seven-", dir=args.temp_dir) as tmp:
         base = Path(tmp)
         checkout = base / "checkout"
         shutil.copytree(ROOT / "src/core", checkout / "src/core")
-        for lang in ("nim", "go", "blood", "rust", "odin"):
+        for lang in ("nim", "go", "blood", "rust", "odin", "d"):
             shutil.copytree(ROOT / f"poc/{lang}", checkout / f"poc/{lang}",
                             ignore=shutil.ignore_patterns(".blood", "__pycache__", "results.json", "target"))
         subprocess.run(["git", "init", "-q", str(checkout)], check=True)
